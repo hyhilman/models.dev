@@ -1,6 +1,6 @@
-# Added by the price feed: Kenari GET /v1/models (public price list), checked 2026-11-29.
+# Added by the price feed: Kenari GET /v1/models (public price list), checked 2026-12-01.
 # Added by the price feed: upstream has no file for this model, so the whole file is ours, written by local/script/apply-static.ts.
-# Added by the price feed: Converted from IDR at 18148 IDR per USD (ECB rate of 2026-11-01, via frankfurter.dev).
+# Added by the price feed: Converted from IDR at 18395 IDR per USD (ECB rate of 2026-12-01, via frankfurter.dev).
 # reasoning_options copied from providers/opencode-go/models/gemini-4-argon.toml
 schema = 2
 base_model = "google/gemini-4-argon"
@@ -9,8 +9,8 @@ base_model = "google/gemini-4-argon"
 reasoning = { supported = true, effort = ["low", "medium", "high"] }
 
 [cost.text.input]
-price = 4.84902
-cache = { read = 0.242451 }
+price = 4.78391
+cache = { read = 0.239195 }
 
 [cost.text.output]
-price = 24.2451
+price = 23.9195

@@ -1,6 +1,6 @@
-# Added by the price feed: Kenari GET /v1/models (public price list), checked 2026-11-29.
+# Added by the price feed: Kenari GET /v1/models (public price list), checked 2026-12-01.
 # Added by the price feed: upstream has no file for this model, so the whole file is ours, written by local/script/apply-static.ts.
-# Added by the price feed: Converted from IDR at 18148 IDR per USD (ECB rate of 2026-11-01, via frankfurter.dev).
+# Added by the price feed: Converted from IDR at 18395 IDR per USD (ECB rate of 2026-12-01, via frankfurter.dev).
 # reasoning_options copied from providers/cloudflare-ai-gateway/models/google/gemini-4-hydrogen.toml
 schema = 2
 base_model = "google/gemini-4-hydrogen"
@@ -9,8 +9,8 @@ base_model = "google/gemini-4-hydrogen"
 reasoning = { supported = true, effort = ["low", "medium", "high", "xhigh"] }
 
 [cost.text.input]
-price = 1.81838
-cache = { read = 0.0936742 }
+price = 1.79397
+cache = { read = 0.0924164 }
 
 [cost.text.output]
-price = 9.36742
+price = 9.24164

@@ -1,6 +1,6 @@
-# Added by the price feed: Kenari GET /v1/models (public price list), checked 2026-11-20.
+# Added by the price feed: Kenari GET /v1/models (public price list), checked 2026-12-01.
 # Added by the price feed: upstream has no file for this model, so the whole file is ours, written by local/script/apply-static.ts.
-# Added by the price feed: Converted from IDR at 18148 IDR per USD (ECB rate of 2026-11-01, via frankfurter.dev).
+# Added by the price feed: Converted from IDR at 18395 IDR per USD (ECB rate of 2026-12-01, via frankfurter.dev).
 # base_model alibaba/qwen3.8-omni-flash is the nearest lab model: the lab has no file named qwen3-8-omni-flash
 # reasoning_options copied from providers/aihubmix/models/qwen3.8-omni-flash.toml
 schema = 2
@@ -10,8 +10,8 @@ base_model = "alibaba/qwen3.8-omni-flash"
 reasoning = { supported = true, toggle = true, effort = ["low", "medium", "xhigh"] }
 
 [cost.text.input]
-price = 0.137756
-cache = { read = 0.0137756 }
+price = 0.135906
+cache = { read = 0.0135906 }
 
 [cost.text.output]
-price = 0.413269
+price = 0.407719
