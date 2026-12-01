@@ -1,4 +1,4 @@
-# Price feed: OpenRouter GET /api/v1/models (public price list), checked 2026-11-20.
+# Price feed: OpenRouter GET /api/v1/models (public price list), checked 2026-12-01.
 # Price feed: only [cost] is ours, written by local/script/apply-static.ts; the rest is upstream's.
 # Price feed: USD list prices. Times 1.055 for the host's fee.
 # OpenRouter alias currently redirects to Gemini 3.1 Pro Preview.
@@ -40,9 +40,9 @@ sdk = { aisdk = "@ai-sdk/openai", opencodeai = "@opencode/ai/providers/openai-co
 sdk = { aisdk = "@ai-sdk/anthropic", opencodeai = "@opencode/ai/providers/anthropic-compatible" }
 
 [cost.text.input]
-price = 2.11
-cache = { read = 0.1055, write = 0.197813 }
+price = 4.22
+cache = { read = 0.211, write = 0.395625 }
 
 [cost.text.output]
-price = 10.55
-reasoning = 10.55
+price = 21.1
+reasoning = 21.1
