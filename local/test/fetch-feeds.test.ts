@@ -406,8 +406,31 @@ test("opencode list: a cost it cannot read fails the whole list", () => {
   const noPrice = structuredClone(list);
   delete noPrice.data[0].cost.text.input.price;
   expect(() => opencodeListRows(noPrice, now)).toThrow();
-  const halfTier = structuredClone(list);
-  const q = halfTier.data.find((m: { id: string }) => m.id === "qwen3.7-plus");
-  delete q.cost.text.output.overrides;
-  expect(() => opencodeListRows(halfTier, now)).toThrow(/no output tier/);
+  const twice = structuredClone(list);
+  const t = twice.data.find((m: { id: string }) => m.id === "qwen3.7-plus");
+  t.cost.text.input.overrides.push(structuredClone(t.cost.text.input.overrides[0]));
+  expect(() => opencodeListRows(twice, now)).toThrow(/two tiers from the same size/);
+});
+
+// OpenCode Go's real gpt-6-luna-decision row (2026-12-02): a long-prompt tier on the input side
+// only. Until this was read, the whole opencode-go list failed on every fetch from 2026-11-23.
+test("opencode list: a tier on one side only keeps the other side's base price", () => {
+  const now = new Date("2026-12-02T12:00:00Z");
+  const cost = (text: unknown) => ({ data: [{ id: "gpt-6-luna-decision", cost: { text } }] });
+  const [luna] = opencodeListRows(cost({
+    input: {
+      price: 0.1,
+      cache: { read: 0.01, write: { "30m": 0.125, "12h": 0.25 } },
+      overrides: [{ when: { context: { gt: 272000 } }, price: 0.2, cache: { read: 0.02, write: { "30m": 0.25, "12h": 0.5 } } }],
+    },
+    output: { price: 0 },
+  }), now);
+  expect(luna).toMatchObject({ input_cost_per_1m_tokens: 0.1, output_cost_per_1m_tokens: 0, cache_read_cost_per_1m_tokens: 0.01, cache_write_cost_per_1m_tokens: 0.125 });
+  expect(luna!.tiers).toEqual([{ size: 272_000, input: 0.2, output: 0, cache_read: 0.02, cache_write: 0.25 }]);
+  // The other way round: an output-only tier keeps the base input and cache prices.
+  const [out] = opencodeListRows(cost({
+    input: { price: 1, cache: { read: 0.1 } },
+    output: { price: 4, overrides: [{ when: { context: { gt: 200000 } }, price: 6 }] },
+  }), now);
+  expect(out!.tiers).toEqual([{ size: 200_000, input: 1, output: 6, cache_read: 0.1 }]);
 });
