@@ -523,14 +523,20 @@ export function opencodeListRows(list: unknown, now: Date): PriceRow[] {
     }
     const cr = input.cache?.read, cw = writePrice(input.cache?.write);
     const base = times({ input: input.price, output: output.price, ...(cr !== undefined ? { cache_read: cr } : {}), ...(cw !== undefined ? { cache_write: cw } : {}) }, factor);
+    // A side with no override at a size keeps its base price there: an input-only tier (OpenCode
+    // Go's gpt-6-luna-decision, 2026-11-23) changes the input and cache prices, not the output.
+    const ins = new Map((input.overrides ?? []).map((o) => [o.when.context.gt, o]));
     const outs = new Map((output.overrides ?? []).map((o) => [o.when.context.gt, o.price]));
-    const tiers = (input.overrides ?? []).map((o) => {
-      const out = outs.get(o.when.context.gt);
-      if (out === undefined) throw new Error(`${m.id}: an input tier from ${o.when.context.gt} has no output tier`);
-      const tr = o.cache?.read, tw = writePrice(o.cache?.write);
-      return { ...times({ input: o.price, output: out, ...(tr !== undefined ? { cache_read: tr } : {}), ...(tw !== undefined ? { cache_write: tw } : {}) }, factor), size: o.when.context.gt };
+    if (ins.size !== (input.overrides ?? []).length || outs.size !== (output.overrides ?? []).length) {
+      throw new Error(`${m.id}: two tiers from the same size`);
+    }
+    const sizes = [...new Set([...ins.keys(), ...outs.keys()])].sort((a, b) => a - b);
+    const tiers = sizes.map((size) => {
+      const o = ins.get(size);
+      const tr = o ? o.cache?.read : cr, tw = o ? writePrice(o.cache?.write) : cw;
+      const prices = { input: o?.price ?? input.price, output: outs.get(size) ?? output.price };
+      return { ...times({ ...prices, ...(tr !== undefined ? { cache_read: tr } : {}), ...(tw !== undefined ? { cache_write: tw } : {}) }, factor), size };
     });
-    if (tiers.length !== outs.size) throw new Error(`${m.id}: an output tier has no input tier`);
     if (peak && tiers.length > 0) throw new Error(`${m.id}: a peak price and long-prompt tiers together`);
     const row = peak ? times(base, peak.factor) : base;
     rows.push({

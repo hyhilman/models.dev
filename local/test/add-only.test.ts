@@ -16,9 +16,13 @@ const git = (...args: string[]) => {
 const staticToml = () =>
   Bun.TOML.parse(readFileSync(path.join(REPO, "local/static.toml"), "utf8")) as { providers: string[]; patch?: string[] };
 
-/** Providers the static feed writes. A `patch` one is upstream's, checked line by line below. */
+/** Providers we write by hand (local/hand.toml). Upstream has none of them; the feed writes none. */
+const handProviders = () =>
+  (Bun.TOML.parse(readFileSync(path.join(REPO, "local/hand.toml"), "utf8")) as { providers: string[] }).providers;
+
+/** Providers the static feed writes, and our hand-written ones. A `patch` one is upstream's, checked line by line below. */
 function ownedProviders(): string[] {
-  return staticToml().providers;
+  return [...staticToml().providers, ...handProviders()];
 }
 
 /** A file without our part: the price feed's comments and the [cost] table. */
@@ -62,6 +66,14 @@ test.skipIf(!base.ok)("every change since the fork point is add-only", () => {
   const changed = git("diff", "--name-only", base.out, "HEAD").out.split("\n").filter(Boolean);
   const bad = changed.filter((p) => p !== ".gitignore" && !allowed(p, owned));
   expect(bad).toEqual([]);
+});
+
+// A hand provider is ours only while upstream has no folder by that name, and the feed must not
+// write it, or the feed's mirror would delete the hand-written files.
+test.skipIf(!base.ok)("a hand provider is in neither upstream nor local/static.toml", () => {
+  const feed = staticToml().providers;
+  const clash = handProviders().filter((p) => feed.includes(p) || git("ls-tree", "-d", "--name-only", "upstream/dev", `providers/${p}`).out !== "");
+  expect(clash).toEqual([]);
 });
 
 // In a patch provider the feed may change only [cost] and its own comments, delete a model the

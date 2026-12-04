@@ -1,0 +1,7 @@
+# Providers we write by hand: upstream has no folder for them, and the price feed never writes
+# them (they are not in local/static.toml). local/test/add-only.test.ts lets their folders differ
+# from upstream, and fails when upstream adds a folder with the same name, so the two never mix.
+# Add a provider here only when the owner says so.
+#
+# 9inference: added 2026-11-20 (token package models at cost 0, see its provider.toml).
+providers = ["9inference"]
