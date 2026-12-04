@@ -6,7 +6,7 @@ This fork tracks `anomalyco/models.dev` (remote `upstream`, branch `dev`). Our w
 ## Hard rules
 
 1. **Add only.** Never edit a file upstream owns. Our changes live only in `local/`,
-   `providers/<p>/` for each `<p>` in `local/static.toml`, and the root files `CLAUDE.md`,
+   `providers/<p>/` for each `<p>` in `local/static.toml` or `local/hand.toml`, and the root files `CLAUDE.md`,
    `doppelganger.toml` and `doppelganger.config.ts`. `.gitignore` may only gain lines.
    `local/test/add-only.test.ts` enforces this. It keeps every upstream rebase free of conflicts.
    One exception: a `patch` provider in `local/static.toml` is upstream's folder, and the feed
@@ -16,13 +16,16 @@ This fork tracks `anomalyco/models.dev` (remote `upstream`, branch `dev`). Our w
 2. Never commit a secret. Files name the env var that holds a key, never the key.
 3. Every price carries a source and the date it was checked.
 4. The static feed writes only the providers in `local/static.toml`. Add a provider there only
-   when the owner says so.
+   when the owner says so. A provider we write by hand, that upstream does not have, goes in
+   `local/hand.toml` instead (also only when the owner says so). Without it, the add-only test
+   fails, and the upstream sync stops on that test.
 
 ## Layout
 
 | Path | What |
 |---|---|
 | `local/static.toml` | Providers the price feed may write (now: `sumopod`, `kenari`, the six `alibaba*`, `opencode`, `opencode-go`, `engy`, `openrouter`), and which are `patch` |
+| `local/hand.toml` | Providers we write by hand (now: `9inference`): not upstream's, never written by the feed |
 | `local/aliases.toml` | Lab model for a host entry that has no `base_model` and no lab file named like it |
 | `local/house-models.toml` | Host models with no lab model, so no canonical id is expected |
 | `local/feeds/<p>.toml` | Provider details the price list does not carry, and its name map |
