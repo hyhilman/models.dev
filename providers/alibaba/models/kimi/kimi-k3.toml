@@ -1,3 +1,6 @@
+# Price feed: Alibaba Model Studio GET /api/v1/models (international), checked 2026-12-05.
+# Price feed: only [cost] is ours, written by local/script/apply-static.ts; the rest is upstream's.
+# Price feed: USD list prices of the international (Singapore) region.
 # Kimi K3 served by Moonshot AI (Moonshot-direct) on Model Studio, Singapore (International). Sources (accessed 2026-11-30):
 # - Prices and limits: the Model Studio catalog API (GET https://dashscope-intl.aliyuncs.com/api/v1/models, read 2026-11-30): $3 input, $15 output, $0.3 implicit cache hit per 1M; features function calling, structured outputs,
 #   prefix completion and cache. The international price page doesn't list this ID yet.

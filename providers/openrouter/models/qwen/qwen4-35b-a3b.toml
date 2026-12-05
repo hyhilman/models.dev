@@ -1,3 +1,6 @@
+# Price feed: OpenRouter GET /api/v1/models (public price list), checked 2026-12-05.
+# Price feed: only [cost] is ours, written by local/script/apply-static.ts; the rest is upstream's.
+# Price feed: USD list prices. Times 1.055 for the host's fee.
 schema = 2
 base_model = "alibaba/qwen4-35b-a3b"
 description = "Qwen vision-language model for visual reasoning, documents, and agent tasks"
@@ -19,8 +22,8 @@ sdk = { aisdk = "@ai-sdk/openai", opencodeai = "@opencode/ai/providers/openai-co
 sdk = { aisdk = "@ai-sdk/anthropic", opencodeai = "@opencode/ai/providers/anthropic-compatible" }
 
 [cost.text.input]
-price = 0.06
-cache = { read = 0.003 }
+price = 0.0633
+cache = { read = 0.003165 }
 
 [cost.text.output]
-price = 0.36
+price = 0.3798

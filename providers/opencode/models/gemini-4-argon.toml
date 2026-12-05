@@ -1,3 +1,6 @@
+# Price feed: OpenCode Zen model list (https://opencode.ai/zen/v1/models), checked 2026-12-05.
+# Price feed: only [cost] is ours, written by local/script/apply-static.ts; the rest is upstream's.
+# Price feed: prices from OpenCode's docs source, https://raw.githubusercontent.com/anomalyco/opencode/dev/services/site/src/docs/content/console/models.mdx.
 # Pricing and endpoint (Gemini generateContent): https://opencode.ai/v2/docs/console/models/ (accessed 2026-10-21).
 # List prices are $4/$20/$0.20; the 0.5 multiplier applies the introductory 50% discount ($2/$10/$0.10) through November 30, 2026.
 # Effort: generationConfig.thinkingConfig.thinkingLevel = low|medium|high
@@ -32,14 +35,3 @@ cache = { read = 0.2 }
 
 [cost.text.output]
 price = 20
-
-[cost.audio.input]
-price = 4
-
-[[cost.multipliers]]
-when = { date = { lt = "2026-12-01" } }
-factor = 0.5
-
-[[cost.multipliers]]
-when = { batch = { equals = true } }
-factor = { text = 0.5, audio = 0.5 }

@@ -1,3 +1,6 @@
+# Price feed: OpenCode Go model list (https://opencode.ai/zen/go/v1/models), checked 2026-12-05.
+# Price feed: only [cost] is ours, written by local/script/apply-static.ts; the rest is upstream's.
+# Price feed: prices from each model's own cost in the list, https://opencode.ai/zen/go/v1/models.
 # Same model, route and price as providers/opencode/models/gpt-6-luna-decision.toml, served on OpenCode Go at
 #   POST https://opencode.ai/inference/go/systemone/v1/systemone (also POST /inference/go/openai/v1/decisions) and billed
 #   against the Go subscription. Decision requests need no x-opencode-session header.
@@ -25,12 +28,16 @@ compatibility = { media_input = "state" }
 
 [cost.text.input]
 price = 0.1
-cache = { read = 0.01, write = { "30m" = 0.125, "12h" = 0.25 } }
+cache = { read = 0.01, write = 0.125 }
 
 [[cost.text.input.overrides]]
 when = { context = { gt = 272_000 } }
 price = 0.2
-cache = { read = 0.02, write = { "30m" = 0.25, "12h" = 0.5 } }
+cache = { read = 0.02, write = 0.25 }
 
 [cost.text.output]
+price = 0
+
+[[cost.text.output.overrides]]
+when = { context = { gt = 272_000 } }
 price = 0

@@ -1,3 +1,6 @@
+# Price feed: Alibaba Model Studio GET /api/v1/models (international), checked 2026-12-05.
+# Price feed: only [cost] is ours, written by local/script/apply-static.ts; the rest is upstream's.
+# Price feed: USD list prices of the international (Singapore) region.
 # Sources (accessed 2026-11-30):
 # - Model page: https://www.alibabacloud.com/help/en/model-studio/role-play (Singapore table: context 32,768, max output 32,768 (4,096 by default), $0.05 input and $0.4 output per 1M; session cache billed as implicit cache).
 # - Prices: https://www.alibabacloud.com/help/en/model-studio/model-pricing (International) and the Model Studio catalog API (GET https://dashscope-intl.aliyuncs.com/api/v1/models, read 2026-11-30).
