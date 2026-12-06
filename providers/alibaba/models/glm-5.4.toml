@@ -1,3 +1,6 @@
+# Price feed: Alibaba Model Studio GET /api/v1/models (international), checked 2026-12-06.
+# Price feed: only [cost] is ours, written by local/script/apply-static.ts; the rest is upstream's.
+# Price feed: USD list prices of the international (Singapore) region.
 # GLM-5.4 on Model Studio (Singapore), model ID glm-5.4 (Zhipu AI, served by QwenCloud). Sources (accessed 2026-12-05):
 # - Model page: https://docs.qwencloud.com/models/glm-5-4.md (International: text and image in, text out; function calling,
 #   structured outputs, context caching; context and max input 1,048,576, max output 131,072, max chain of thought 131,072;

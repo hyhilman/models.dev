@@ -1,3 +1,6 @@
+# Price feed: OpenRouter GET /api/v1/models (public price list), checked 2026-12-06.
+# Price feed: only [cost] is ours, written by local/script/apply-static.ts; the rest is upstream's.
+# Price feed: USD list prices. Times 1.055 for the host's fee.
 # OpenRouter alias currently redirects to Gemini 3.1 Pro Preview.
 # https://openrouter.ai/~google/gemini-pro-latest
 # Modalities (OpenRouter's documented formats, narrowed to the lab's list where it has one): audio: https://openrouter.ai/docs/guides/overview/multimodal/audio; image: https://openrouter.ai/docs/guides/overview/multimodal/image-understanding; video: https://openrouter.ai/docs/guides/overview/multimodal/videos
@@ -37,28 +40,9 @@ sdk = { aisdk = "@ai-sdk/openai", opencodeai = "@opencode/ai/providers/openai-co
 sdk = { aisdk = "@ai-sdk/anthropic", opencodeai = "@opencode/ai/providers/anthropic-compatible" }
 
 [cost.text.input]
-price = 4
-cache = { read = 0.2, write = 0.375 }
-
-[[cost.text.input.overrides]]
-when = { context = { gt = 200_000 } }
-price = 4
-cache = { read = 0.4 }
+price = 4.22
+cache = { read = 0.211, write = 0.395625 }
 
 [cost.text.output]
-price = 20
-reasoning = 20
-
-[[cost.text.output.overrides]]
-when = { context = { gt = 200_000 } }
-price = 18
-
-[cost.image.input]
-price = 4
-
-[cost.audio.input]
-price = 4
-cache = { read = 0.2 }
-
-[cost.web_search]
-price = 14
+price = 21.1
+reasoning = 21.1

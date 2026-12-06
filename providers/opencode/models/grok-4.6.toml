@@ -1,3 +1,6 @@
+# Price feed: OpenCode Zen model list (https://opencode.ai/zen/v1/models), checked 2026-12-06.
+# Price feed: only [cost] is ours, written by local/script/apply-static.ts; the rest is upstream's.
+# Price feed: prices from OpenCode's docs source, https://raw.githubusercontent.com/anomalyco/opencode/dev/services/site/src/docs/content/console/models.mdx.
 # Pricing and endpoint (Responses): https://opencode.ai/v2/docs/console/models/ (accessed 2026-10-21).
 # Effort: reasoning.effort = low|medium|high|xhigh (not re-verified on Zen: model access is disabled for the probe key)
 # Mid-conversation flags (system_updates, effort_updates, tools.updates) follow providers/xai/models/grok-4.6.toml (Zen passes requests through).
@@ -32,7 +35,3 @@ price = 6
 [[cost.text.output.overrides]]
 when = { context = { gt = 200_000 } }
 price = 12
-
-[[cost.multipliers]]
-when = { batch = { equals = true } }
-factor = { text = 0.8 }

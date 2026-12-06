@@ -1,3 +1,6 @@
+# Price feed: Alibaba Model Studio GET /api/v1/models (international), checked 2026-12-06.
+# Price feed: only [cost] is ours, written by local/script/apply-static.ts; the rest is upstream's.
+# Price feed: USD list prices of the international (Singapore) region.
 # Sources (accessed 2026-11-27):
 # Catalog API GET https://dashscope-intl.aliyuncs.com/api/v1/models (prices, limits, request modalities, features)
 # https://www.alibabacloud.com/help/en/model-studio/macaron-mindlab (APIs, reasoning_effort low|medium|high|xhigh|max, parameter support)
@@ -37,7 +40,7 @@ sdk = { aisdk = "@ai-sdk/anthropic", opencodeai = "@opencode/ai/providers/alibab
 
 [cost.text.input]
 price = 1.19
-cache = { read = 0.22, explicit = { read = 0.22, write = 0.22 } }
+cache = { read = 0.22, write = 0.22 }
 
 [cost.text.output]
 price = 3.74

@@ -1,3 +1,6 @@
+# Price feed: OpenRouter GET /api/v1/models (public price list), checked 2026-12-06.
+# Price feed: only [cost] is ours, written by local/script/apply-static.ts; the rest is upstream's.
+# Price feed: USD list prices. Times 1.055 for the host's fee.
 # Catalog: https://openrouter.ai/api/v1/models (amazon/ergo-1.0, accessed 2026-12-01): reasoning is mandatory, with
 # reasoning.effort low|medium|high|xhigh|max; web search $0.01 per request.
 schema = 2
@@ -19,8 +22,8 @@ sdk = { aisdk = "@ai-sdk/openai", opencodeai = "@opencode/ai/providers/openai-co
 sdk = { aisdk = "@ai-sdk/anthropic", opencodeai = "@opencode/ai/providers/anthropic-compatible" }
 
 [cost.text.input]
-price = 1
-cache = { read = 0.03 }
+price = 1.055
+cache = { read = 0.03165 }
 
 [cost.text.output]
-price = 3
+price = 3.165
