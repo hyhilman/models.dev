@@ -1,3 +1,6 @@
+# Price feed: Engy GET /v1/models (public price list), checked 2026-12-12.
+# Price feed: only [cost] is ours, written by local/script/apply-static.ts; the rest is upstream's.
+# Price feed: USD list prices.
 # Toggle: chat_template_kwargs.enable_thinking = true|false
 # Prices and context: https://api.engy.ai/v1/models and https://engy.ai/pricing?model=ergo-1.0 (2026-12-02): $0.65 in,
 # $1.95 out, $0.02 cached input per 1M. The "35% off" on the pricing page compares against the Bedrock

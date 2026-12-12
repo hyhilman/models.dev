@@ -1,3 +1,6 @@
+# Price feed: OpenRouter GET /api/v1/models (public price list), checked 2026-12-12.
+# Price feed: only [cost] is ours, written by local/script/apply-static.ts; the rest is upstream's.
+# Price feed: USD list prices. Times 1.055 for the host's fee.
 # Toggle: reasoning.enabled = true|false
 # https://openrouter.ai/docs/guides/best-practices/reasoning-tokens
 # Capabilities the catalog doesn't state (api.chat-completions.compatibility.reasoning_field, api.chat-completions.capabilities.system_updates) come from z-ai/glm-5, this host's previous model in the family.
@@ -25,8 +28,8 @@ sdk = { aisdk = "@ai-sdk/openai", opencodeai = "@opencode/ai/providers/openai-co
 sdk = { aisdk = "@ai-sdk/anthropic", opencodeai = "@opencode/ai/providers/anthropic-compatible" }
 
 [cost.text.input]
-price = 0.94
-cache = { read = 0.17014 }
+price = 0.9917
+cache = { read = 0.179498 }
 
 [cost.text.output]
-price = 2.95
+price = 3.11225

@@ -1,0 +1,17 @@
+# Added by the price feed: Kenari GET /v1/models (public price list), checked 2026-12-12.
+# Added by the price feed: upstream has no file for this model, so the whole file is ours, written by local/script/apply-static.ts.
+# Added by the price feed: Converted from IDR at 18395 IDR per USD (ECB rate of 2026-12-01, via frankfurter.dev).
+# base_model xiaomi/mimo-v2.6-pro is the nearest lab model: the lab has no file named mimo-v2-6-pro
+# reasoning_options copied from providers/above/models/mimo-v2.6-pro.toml
+schema = 2
+base_model = "xiaomi/mimo-v2.6-pro"
+
+[capabilities]
+reasoning = { supported = true, toggle = true }
+
+[cost.text.input]
+price = 0.489263
+cache = { read = 0.0489263 }
+
+[cost.text.output]
+price = 0.978527

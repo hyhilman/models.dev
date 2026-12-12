@@ -1,3 +1,6 @@
+# Price feed: OpenRouter GET /api/v1/models (public price list), checked 2026-12-12.
+# Price feed: only [cost] is ours, written by local/script/apply-static.ts; the rest is upstream's.
+# Price feed: USD list prices. Times 1.055 for the host's fee.
 schema = 2
 base_model = "upstage/solar-mini-4-5"
 description = "Efficient model for low-latency assistance, extraction, and routine automation"
@@ -16,8 +19,8 @@ sdk = { aisdk = "@ai-sdk/openai", opencodeai = "@opencode/ai/providers/openai-co
 sdk = { aisdk = "@ai-sdk/anthropic", opencodeai = "@opencode/ai/providers/anthropic-compatible" }
 
 [cost.text.input]
-price = 0.01
-cache = { read = 0.001 }
+price = 0.01055
+cache = { read = 0.001055 }
 
 [cost.text.output]
-price = 0.04
+price = 0.0422

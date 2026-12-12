@@ -1,3 +1,6 @@
+# Price feed: Alibaba Model Studio GET /api/v1/models (international), checked 2026-12-12.
+# Price feed: only [cost] is ours, written by local/script/apply-static.ts; the rest is upstream's.
+# Price feed: USD list prices of the international (Singapore) region.
 # Sources (accessed 2026-11-24):
 # https://www.alibabacloud.com/help/en/model-studio/qwen4-max (Singapore: $1.5 input, $4.5 output per 1M)
 # Cache prices from the catalog API GET https://dashscope-intl.aliyuncs.com/api/v1/models (accessed 2026-11-24): implicit read $0.075, explicit creation $1.875 (5m) / $3 (1h), explicit read $0.075.
@@ -33,10 +36,7 @@ capabilities = { tools = { choice = ["auto", "none", "required", "tool"] } }
 
 [cost.text.input]
 price = 1.413
-cache = { read = 0.071, explicit = { read = 0.071, write = { "5m" = 1.767, "1h" = 2.827 } } }
+cache = { read = 0.071, write = 1.767 }
 
 [cost.text.output]
 price = 4.24
-
-[cost.web_search]
-price = 10

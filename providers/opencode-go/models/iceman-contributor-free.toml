@@ -1,3 +1,6 @@
+# Price feed: OpenCode Go model list (https://opencode.ai/zen/go/v1/models), checked 2026-12-12.
+# Price feed: only [cost] is ours, written by local/script/apply-static.ts; the rest is upstream's.
+# Price feed: prices from each model's own cost in the list, https://opencode.ai/zen/go/v1/models.
 # Reasoning field (live 2026-12-07, Go Chat Completions): non-streaming returns encrypted reasoning only in choices[].message.reasoning_details (no reasoning_content); streaming emits delta.reasoning_details plus delta.reasoning_content; 2-turn replay of reasoning_details accepted (HTTP 200).
 schema = 2
 name = "Iceman Contributor Free"

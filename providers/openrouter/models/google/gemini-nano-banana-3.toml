@@ -1,3 +1,6 @@
+# Price feed: OpenRouter GET /api/v1/models (public price list), checked 2026-12-12.
+# Price feed: only [cost] is ours, written by local/script/apply-static.ts; the rest is upstream's.
+# Price feed: USD list prices. Times 1.055 for the host's fee.
 schema = 2
 base_model = "google/gemini-nano-banana-3"
 description = "Image model for prompt-driven generation, editing, and visual design workflows"
@@ -18,13 +21,7 @@ temperature = true
 sdk = { opencodeai = "@opencode/ai/providers/openrouter/images" }
 
 [cost.text.input]
-price = 1.5
+price = 1.5825
 
 [cost.text.output]
-price = 7.5
-
-[cost.image.output]
-price = 30
-
-[cost.web_search]
-price = 14
+price = 7.9125

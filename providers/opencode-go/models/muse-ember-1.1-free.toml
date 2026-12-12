@@ -1,3 +1,6 @@
+# Price feed: OpenCode Go model list (https://opencode.ai/zen/go/v1/models), checked 2026-12-12.
+# Price feed: only [cost] is ours, written by local/script/apply-static.ts; the rest is upstream's.
+# Price feed: prices from each model's own cost in the list, https://opencode.ai/zen/go/v1/models.
 # Pricing and endpoint (Responses): https://opencode.ai/v2/docs/console/go/.
 # Effort: reasoning.effort = minimal|low|medium|high|xhigh|max (https://dev.meta.ai/docs/muse-ember).
 # Same Meta API and capabilities as providers/opencode/models/muse-ember-1.1-free.toml.
