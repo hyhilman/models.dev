@@ -1,4 +1,4 @@
-# Price feed: OpenRouter GET /api/v1/models (public price list), checked 2026-12-13.
+# Price feed: OpenRouter GET /api/v1/models (public price list), checked 2026-12-14.
 # Price feed: only [cost] is ours, written by local/script/apply-static.ts; the rest is upstream's.
 # Price feed: USD list prices. Times 1.055 for the host's fee.
 # Mid-conversation: system_updates = true: OpenAI keeps mid-conversation system/developer messages in place (live 2026-10-23 on gpt-4.1-nano pinned to OpenAI: cache kept and followed on Chat Completions, Responses and Messages)
@@ -29,17 +29,17 @@ capabilities = { tools = { freeform = ["text", "lark", "regex"], updates = ["add
 sdk = { aisdk = "@ai-sdk/anthropic", opencodeai = "@opencode/ai/providers/anthropic-compatible" }
 
 [cost.text.input]
-price = 5.8025
-cache = { read = 0.58025, write = 7.25312 }
+price = 5.275
+cache = { read = 0.5275, write = 6.59375 }
 
 [[cost.text.input.overrides]]
 when = { context = { gt = 272_000 } }
-price = 11.605
-cache = { read = 1.1605, write = 14.5062 }
+price = 10.55
+cache = { read = 1.055, write = 13.1875 }
 
 [cost.text.output]
-price = 34.815
+price = 31.65
 
 [[cost.text.output.overrides]]
 when = { context = { gt = 272_000 } }
-price = 52.2225
+price = 47.475
