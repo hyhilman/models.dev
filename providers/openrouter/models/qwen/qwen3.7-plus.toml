@@ -1,4 +1,4 @@
-# Price feed: OpenRouter GET /api/v1/models (public price list), checked 2026-12-13.
+# Price feed: OpenRouter GET /api/v1/models (public price list), checked 2026-12-14.
 # Price feed: only [cost] is ours, written by local/script/apply-static.ts; the rest is upstream's.
 # Price feed: USD list prices. Times 1.055 for the host's fee.
 # Toggle: reasoning.enabled = true|false
@@ -30,17 +30,17 @@ sdk = { aisdk = "@ai-sdk/openai", opencodeai = "@opencode/ai/providers/openai-co
 sdk = { aisdk = "@ai-sdk/anthropic", opencodeai = "@opencode/ai/providers/anthropic-compatible" }
 
 [cost.text.input]
-price = 0.232944
-cache = { read = 0.047264, write = 0.290336 }
+price = 0.3376
+cache = { read = 0.06752, write = 0.422 }
 
 [[cost.text.input.overrides]]
 when = { context = { gt = 256_000 } }
-price = 0.697144
-cache = { read = 0.140104, write = 0.871008 }
+price = 1.0128
+cache = { read = 0.20256, write = 1.266 }
 
 [cost.text.output]
-price = 0.929244
+price = 1.3504
 
 [[cost.text.output.overrides]]
 when = { context = { gt = 256_000 } }
-price = 2.78604
+price = 4.0512
