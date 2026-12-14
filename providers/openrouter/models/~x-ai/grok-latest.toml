@@ -1,4 +1,4 @@
-# Price feed: OpenRouter GET /api/v1/models (public price list), checked 2026-12-13.
+# Price feed: OpenRouter GET /api/v1/models (public price list), checked 2026-12-14.
 # Price feed: only [cost] is ours, written by local/script/apply-static.ts; the rest is upstream's.
 # Price feed: USD list prices. Times 1.055 for the host's fee.
 # Modalities (OpenRouter's documented formats, narrowed to the lab's list where it has one): image: https://openrouter.ai/docs/guides/overview/multimodal/image-understanding
@@ -40,12 +40,12 @@ sdk = { aisdk = "@ai-sdk/anthropic", opencodeai = "@opencode/ai/providers/anthro
 
 [cost.text.input]
 price = 2.11
-cache = { read = 0.5275, write = 0 }
+cache = { read = 0.5275 }
 
 [[cost.text.input.overrides]]
 when = { context = { gt = 200_000 } }
 price = 4.22
-cache = { read = 1.055, write = 0 }
+cache = { read = 1.055 }
 
 [cost.text.output]
 price = 6.33
