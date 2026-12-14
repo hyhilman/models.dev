@@ -1,0 +1,16 @@
+# Added by the price feed: Kenari GET /v1/models (public price list), checked 2026-12-14.
+# Added by the price feed: upstream has no file for this model, so the whole file is ours, written by local/script/apply-static.ts.
+# Added by the price feed: Converted from IDR at 18395 IDR per USD (ECB rate of 2026-12-01, via frankfurter.dev).
+# reasoning_options copied from providers/9inference/models/deepseek-v4-flash-0731.toml
+schema = 2
+base_model = "deepseek/deepseek-v4-flash-0731"
+
+[capabilities]
+reasoning = { supported = true, effort = ["low", "high", "max"] }
+
+[cost.text.input]
+price = 0.176678
+cache = { read = 0.00516445 }
+
+[cost.text.output]
+price = 0.326176
