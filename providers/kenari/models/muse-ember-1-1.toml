@@ -1,4 +1,4 @@
-# Price feed: Kenari GET /v1/models (public price list), checked 2026-12-13.
+# Price feed: Kenari GET /v1/models (public price list), checked 2026-12-15.
 # Price feed: only [cost] is ours, written by local/script/apply-static.ts; the rest is upstream's.
 # Price feed: Converted from IDR at 18395 IDR per USD (ECB rate of 2026-12-01, via frankfurter.dev).
 # Synced from kenari's public API by the kenari sync module.
@@ -18,8 +18,8 @@ output = ["text"]
 reasoning = { supported = true, effort = ["minimal", "low", "medium", "high", "xhigh", "max"] }
 
 [cost.text.input]
-price = 0.0407719
-cache = { read = 0.00135906 }
+price = 0.0815439
+cache = { read = 0.00271813 }
 
 [cost.text.output]
-price = 0.149497
+price = 0.298994
