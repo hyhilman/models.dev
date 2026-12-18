@@ -1,4 +1,4 @@
-# Price feed: OpenRouter GET /api/v1/models (public price list), checked 2026-12-13.
+# Price feed: OpenRouter GET /api/v1/models (public price list), checked 2026-12-18.
 # Price feed: only [cost] is ours, written by local/script/apply-static.ts; the rest is upstream's.
 # Price feed: USD list prices. Times 1.055 for the host's fee.
 # Capabilities the catalog doesn't state (capabilities.cache) come from google/gemini-4-carbon, this host's previous model in the family.
@@ -24,7 +24,7 @@ sdk = { aisdk = "@ai-sdk/anthropic", opencodeai = "@opencode/ai/providers/anthro
 
 [cost.text.input]
 price = 1.5825
-cache = { read = 0.079125, write = 0.0879163 }
+cache = { read = 0.079125 }
 
 [cost.text.output]
 price = 7.9125
