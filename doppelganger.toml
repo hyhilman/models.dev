@@ -663,3 +663,10 @@ workspace = "models-dev"
 # DBOS: the daily ops-retention run is one DBOS workflow (2026-11-27). 1 turns it off.
 [dbos]
 no_run = 0
+# The flow tick is a short heartbeat, and each due issue gets its own DBOS run (owner, 2026-12-12).
+# 1 brings the long tick back with no restart.
+no_flow = 0
+
+[ops]
+# Full logs and run transcripts live in OpenSearch for a year; keep run logs here for 7 days (owner, 2026-12-21).
+retention_run_days = 7
