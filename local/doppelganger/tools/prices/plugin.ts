@@ -1,11 +1,28 @@
 // The price jobs. The supervisor runs them on the schedule below (see "Scheduling" in local/AGENTS.md).
 import { join } from "node:path";
 import { definePlugin, killSwitch } from "doppelganger/plugin";
+import { appTokens, ghAppOf } from "doppelganger/ports/gh-app";
+import type { JobContext } from "doppelganger/ports/context";
 import { defineJob } from "doppelganger/ports/job";
 import { PRICES_ENV, runPriceTask } from "./run.ts";
 
 /** The repo's .doppelganger/logs, where the schedule writes each job's log. */
 const LOGS = join(import.meta.dirname, "..", "..", "..", "..", ".doppelganger", "logs");
+
+/**
+ * A write token of the app the instance acts as (`[github] app_*`), or null when none is set. A
+ * failed mint only loses the push: the feed and the rebase still run, so the catalog keeps moving.
+ */
+const appToken = (ctx: JobContext) => async (): Promise<string | null> => {
+  const app = ghAppOf(ctx);
+  if (app === null) return null;
+  try {
+    return (await appTokens(app).write()).token;
+  } catch (err) {
+    ctx.log.error("app-token-failed", { msg: (err instanceof Error ? err.message : String(err)).slice(0, 200) });
+    return null;
+  }
+};
 
 const NO_STATIC = killSwitch("pricefeed", "static", "1 stops ops-price-static, so the feed changes nothing");
 const NO_SYNC = killSwitch("pricefeed", "sync", "1 stops ops-price-sync, so router is not rebased on upstream");
@@ -23,7 +40,7 @@ const opsPriceStatic = defineJob({
       ctx.log.info("off", { reason: NO_STATIC.key });
       return;
     }
-    await runPriceTask(ctx, "static");
+    await runPriceTask(ctx, "static", appToken(ctx));
   },
 });
 
@@ -40,7 +57,7 @@ const opsPriceSync = defineJob({
       ctx.log.info("off", { reason: NO_SYNC.key });
       return;
     }
-    await runPriceTask(ctx, "sync");
+    await runPriceTask(ctx, "sync", appToken(ctx));
   },
 });
 
