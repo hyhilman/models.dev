@@ -313,28 +313,22 @@ The sync rebases `router`, so its push is a force push with a lease (`--force-wi
 overwrites origin's `router` only if it is still the one this checkout last saw). Never base other
 work on `origin/router`: its commits change on every rebase.
 
-Pushes go over ssh with a deploy key (a key that can push to this one repo only):
-`[prices] ssh = "deploy"` names `.doppelganger/creds/ssh/deploy/` (gitignored), which holds
-`id_ed25519` and GitHub's `known_hosts`. It is mounted read-only. A deploy key can push changes to
-`.github/workflows/`, which upstream's commits carry; a gh token would need the `workflow` scope for
-that. The key is registered on `hyhilman/models.dev` (Settings → Deploy keys, write access). To make
-a new one:
+Pushes go over https as the GitHub App the instance acts as (`[github] app_id`,
+`app_installation_id`, `app_key`). Each run mints a write token of one hour and hands it to the
+container by name only. The app's installation has `workflows: write`, so it can push the
+`.github/workflows/` changes that upstream's commits carry. With the app set, the ssh key and the gh
+login below are not used.
 
-```bash
-d=.doppelganger/creds/ssh/deploy
-ssh-keygen -t ed25519 -N "" -f $d/id_ed25519 && ssh-keyscan -t ed25519,rsa,ecdsa github.com > $d/known_hosts
-gh api repos/hyhilman/models.dev/keys -f title=price-router -f key="$(cat $d/id_ed25519.pub)" -F read_only=false
-```
+A key or a login added through gh does not work: gh signs in as an OAuth app, GitHub ties a deploy
+key added through it to that app, and the push of a workflow file is refused ("refusing to allow an
+OAuth App to create or update workflow ... without `workflow` scope"). A revoke of that login also
+deletes the key.
 
-With no `ssh` set, pushes use the gh login below over https.
-
-The image has no ssh key, so pushes use a gh login kept for the jobs (gitignored):
-
-```bash
-GH_CONFIG_DIR=.doppelganger/creds/gh/<name> gh auth login   # once, by hand
-```
-
-Then set `gh = "<name>"` and `push = 1` under `[prices]` in `doppelganger.toml`.
+Without an app, `[prices] ssh = "<name>"` names a deploy key folder in
+`.doppelganger/creds/ssh/<name>/` (gitignored, `id_ed25519` and GitHub's `known_hosts`, mounted
+read-only). Add its public key on the GitHub website (Settings → Deploy keys, write access), not
+with `gh api`. With no `ssh` either, `[prices] gh = "<name>"` names a gh login in
+`.doppelganger/creds/gh/<name>/`; its token needs the `workflow` scope.
 
 ## Scheduling
 

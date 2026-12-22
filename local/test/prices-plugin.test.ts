@@ -1,5 +1,5 @@
 import { expect, test } from "bun:test";
-import { addChanges, digestStep, dockerArgs, eventLines, failTail, fetchMinutes, GH_IN_CONTAINER, keys, lastSlot, type PriceRun, report, SSH_IN_CONTAINER } from "../doppelganger/tools/prices/run.ts";
+import { addChanges, APP_TOKEN_IN_CONTAINER, digestStep, dockerArgs, eventLines, failTail, fetchMinutes, GH_IN_CONTAINER, keys, lastSlot, type PriceRun, report, SSH_IN_CONTAINER } from "../doppelganger/tools/prices/run.ts";
 
 const base: PriceRun = {
   task: "static",
@@ -10,6 +10,7 @@ const base: PriceRun = {
   gitEmail: "e@x",
   ghDir: null,
   sshDir: null,
+  appToken: null,
   push: false,
   dryRun: false,
   fetchMinutes: 10,
@@ -41,6 +42,15 @@ test("push carries the flag; the gh login mounts read-only", () => {
   const args = dockerArgs({ ...base, push: true, ghDir: "/p/.doppelganger/creds/gh/me" });
   expect(envOf(args)).toContain("PRICE_PUSH=1");
   expect(args).toContain(`/p/.doppelganger/creds/gh/me:${GH_IN_CONTAINER}:ro`);
+});
+
+test("an app token reaches the container by name only, and wins over the ssh key and the gh login", () => {
+  const args = dockerArgs({ ...base, push: true, appToken: "ghs_secret", sshDir: "/p/ssh/deploy", ghDir: "/p/gh/me" });
+  expect(args).not.toContain("ghs_secret");
+  expect(args.join(" ")).not.toContain("ghs_secret");
+  expect(envOf(args)).toContain(APP_TOKEN_IN_CONTAINER);
+  expect(args.join(" ")).not.toContain(SSH_IN_CONTAINER);
+  expect(args.join(" ")).not.toContain(GH_IN_CONTAINER);
 });
 
 test("the fetch interval reaches the script, and a typo stops the job", () => {

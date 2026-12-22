@@ -146,6 +146,12 @@ export interface PriceRun {
   readonly ghDir: string | null;
   /** Host path of an ssh deploy key folder, or null for none. */
   readonly sshDir: string | null;
+  /**
+   * A GitHub App installation token to push with, or null for none. Set, it wins over the ssh key
+   * and the gh login: a key or a login added through gh's OAuth app cannot push workflow files, and
+   * a revoke of that login deletes the key too.
+   */
+  readonly appToken: string | null;
   readonly push: boolean;
   readonly dryRun: boolean;
   readonly fetchMinutes: number;
@@ -157,6 +163,8 @@ export interface PriceRun {
 export const GH_IN_CONTAINER = "/gh";
 /** In-container path of the ssh deploy key folder. Read-only. */
 export const SSH_IN_CONTAINER = "/ssh";
+/** The env var that carries the app token into the container. Passed by name: docker reads the value from its own env. */
+export const APP_TOKEN_IN_CONTAINER = "PRICE_GH_TOKEN";
 
 export function dockerArgs(p: PriceRun): string[] {
   // HOME points at a throwaway folder: Bun keeps its install cache there.
@@ -171,8 +179,11 @@ export function dockerArgs(p: PriceRun): string[] {
   for (const k of Object.keys(p.keys).sort()) args.push("-e", k);
   // A dry run never pushes, whatever PRICES_PUSH says.
   if (p.push && !p.dryRun) args.push("-e", "PRICE_PUSH=1");
-  if (p.ghDir !== null) args.push("-v", `${p.ghDir}:${GH_IN_CONTAINER}:ro`, "-e", `GH_CONFIG_DIR=${GH_IN_CONTAINER}`);
-  if (p.sshDir !== null) args.push("-v", `${p.sshDir}:${SSH_IN_CONTAINER}:ro`, "-e", `PRICE_SSH_DIR=${SSH_IN_CONTAINER}`);
+  if (p.appToken !== null) args.push("-e", APP_TOKEN_IN_CONTAINER);
+  else {
+    if (p.ghDir !== null) args.push("-v", `${p.ghDir}:${GH_IN_CONTAINER}:ro`, "-e", `GH_CONFIG_DIR=${GH_IN_CONTAINER}`);
+    if (p.sshDir !== null) args.push("-v", `${p.sshDir}:${SSH_IN_CONTAINER}:ro`, "-e", `PRICE_SSH_DIR=${SSH_IN_CONTAINER}`);
+  }
   args.push(p.image, "bash", "local/script/job.sh", p.task);
   return args;
 }
@@ -187,7 +198,7 @@ export function fetchMinutes(v: string): number {
 export const keys = (all: Record<string, string>): Record<string, string> =>
   Object.fromEntries(Object.entries(all).filter(([, v]) => v !== ""));
 
-export function priceRun(ctx: JobContext, task: Task): PriceRun {
+export function priceRun(ctx: JobContext, task: Task, appToken: string | null = null): PriceRun {
   const gh = ctx.env.str(PRICES_GH_ENV).trim();
   const ssh = ctx.env.str(PRICES_SSH_ENV).trim();
   return {
@@ -199,6 +210,7 @@ export function priceRun(ctx: JobContext, task: Task): PriceRun {
     gitEmail: ctx.env.str(PRICES_GIT_EMAIL_ENV),
     ghDir: gh === "" ? null : ctx.path(".doppelganger", "creds", "gh", gh),
     sshDir: ssh === "" ? null : ctx.path(".doppelganger", "creds", "ssh", ssh),
+    appToken,
     push: ctx.env.str(PRICES_PUSH_ENV) === "1",
     dryRun: ctx.env.str(PRICES_DRY_RUN_ENV) === "1",
     fetchMinutes: fetchMinutes(ctx.env.str(PRICES_FETCH_MINUTES_ENV)),
@@ -385,10 +397,17 @@ export function failTail(events: readonly string[], out: string): string {
   return events.length > 0 ? events.at(-1)! : out.trim().split("\n").slice(-3).join(" | ");
 }
 
-export async function runPriceTask(ctx: JobContext, task: Task): Promise<void> {
-  const run = priceRun(ctx, task);
-  ctx.log.info("start", { task, dryRun: run.dryRun });
-  const r = ctx.runIn(ctx.root, "docker", dockerArgs(run), { ...run.keys });
+/**
+ * `appToken` mints a push token of the app the instance acts as, or answers null when no app is
+ * set. The plugin passes it, so this file needs no engine code and its tests run under bun.
+ */
+export async function runPriceTask(ctx: JobContext, task: Task, appToken: () => Promise<string | null> = async () => null): Promise<void> {
+  const pushes = ctx.env.str(PRICES_PUSH_ENV) === "1" && ctx.env.str(PRICES_DRY_RUN_ENV) !== "1";
+  const run = priceRun(ctx, task, pushes ? await appToken() : null);
+  ctx.log.info("start", { task, dryRun: run.dryRun, push: run.appToken !== null ? "app" : run.sshDir !== null ? "ssh" : run.ghDir !== null ? "gh" : "none" });
+  const env: Record<string, string> = { ...run.keys };
+  if (run.appToken !== null) env[APP_TOKEN_IN_CONTAINER] = run.appToken;
+  const r = ctx.runIn(ctx.root, "docker", dockerArgs(run), env);
   const events = eventLines(r.out);
   for (const line of events) ctx.log.raw(line);
   const tail = r.ok ? null : failTail(events, r.out);

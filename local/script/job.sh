@@ -8,6 +8,8 @@
 # Env: PRICE_PUSH=1     push `router` to origin when it moved; after a sync, fast-forward origin's
 #                       `dev` to upstream's
 #      PRICE_SSH_DIR    an ssh deploy key folder, mounted read-only; pushes go over ssh with it
+#      PRICE_GH_TOKEN   a GitHub App installation token; set, pushes go over https with it, and the
+#                       ssh key and gh login are not mounted
 #      GH_CONFIG_DIR    a gh login, mounted read-only; with no ssh key, pushes go over https with its token
 set -euo pipefail
 cd "$(dirname "$0")/../.."
@@ -42,7 +44,13 @@ fi
 [ "${PRICE_PUSH:-0}" = "1" ] || exit 0
 
 net=()
-if [ -n "${PRICE_SSH_DIR:-}" ]; then
+if [ -n "${PRICE_GH_TOKEN:-}" ]; then
+  # The app's token: its installation may write workflow files, which a key or login added through
+  # gh's OAuth app may not. The helper reads the token from the env, so it never lands in a file.
+  net=(-c "url.https://github.com/.insteadOf=git@github.com:"
+       -c credential.helper=
+       -c 'credential.https://github.com.helper=!f() { [ "$1" = get ] && printf "username=x-access-token\npassword=%s\n" "$PRICE_GH_TOKEN"; }; f')
+elif [ -n "${PRICE_SSH_DIR:-}" ]; then
   # A deploy key: it can push to this one repo only, workflow files included (a gh token needs
   # the workflow scope for those). Known hosts come from the folder, so a changed host key fails.
   net=(-c "core.sshCommand=ssh -i $PRICE_SSH_DIR/id_ed25519 -o IdentitiesOnly=yes -o UserKnownHostsFile=$PRICE_SSH_DIR/known_hosts -o StrictHostKeyChecking=yes")
