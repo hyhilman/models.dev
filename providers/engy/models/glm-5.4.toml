@@ -1,0 +1,19 @@
+# Added by the price feed: Engy GET /v1/models (public price list), checked 2026-12-24.
+# Added by the price feed: upstream has no file for this model, so the whole file is ours, written by local/script/apply-static.ts.
+# Added by the price feed: USD list prices.
+# reasoning_options copied from providers/opencode-go/models/glm-5.4.toml
+schema = 2
+base_model = "zhipuai/glm-5.4"
+
+[capabilities]
+reasoning = { supported = true, effort = ["low", "high", "max"] }
+
+[limit]
+context = 1_048_576
+
+[cost.text.input]
+price = 0.7
+cache = { read = 0.13 }
+
+[cost.text.output]
+price = 2.2
