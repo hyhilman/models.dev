@@ -335,3 +335,5 @@ with `gh api`. With no `ssh` either, `[prices] gh = "<name>"` names a gh login i
 The supervisor runs the price jobs, on the schedule in `local/doppelganger/tools/prices/plugin.ts`:
 `ops-price-static` every minute, and `ops-price-sync` at :12, :27, :42 and :57. Each writes its log
 to `.doppelganger/logs/`. `no_static = 1` or `no_sync = 1` under `[prices]` (kill switches) stops one.
+A static run is killed after 15 minutes and a sync after 30 (`RUN_TIMEOUT_MS` in `tools/prices/run.ts`);
+the log then says `event=job.timeout`. Without these limits the engine kills a run after 5 minutes.
