@@ -1,3 +1,6 @@
+# Price feed: OpenRouter GET /api/v1/models (public price list), checked 2026-12-24.
+# Price feed: only [cost] is ours, written by local/script/apply-static.ts; the rest is upstream's.
+# Price feed: USD list prices. Times 1.055 for the host's fee.
 # Cache: implicit on Gemini 2.5+; cache_control uses only the last breakpoint, 5m TTL (https://openrouter.ai/docs/guides/best-practices/prompt-caching#google-gemini). Backfilled from google/gemini-helium (this alias's current alias_target in https://openrouter.ai/api/v1/models) and ~google/gemini-carbon-latest / ~google/gemini-neon-latest on this host.
 # Mid-conversation: system_updates unset. Gemini has one systemInstruction, so a later system message is hoisted into it (https://openrouter.ai/docs/guides/best-practices/prompt-caching#google-gemini), as on google/gemini-4-argon.toml on this host (live 2026-10-19: cache prefix lost).
 schema = 2
@@ -31,19 +34,9 @@ sdk = { aisdk = "@ai-sdk/openai", opencodeai = "@opencode/ai/providers/openai-co
 sdk = { aisdk = "@ai-sdk/anthropic", opencodeai = "@opencode/ai/providers/anthropic-compatible" }
 
 [cost.text.input]
-price = 1.5
-cache = { read = 0.075 }
+price = 1.5825
+cache = { read = 0.079125 }
 
 [cost.text.output]
-price = 7.5
-reasoning = 7.5
-
-[cost.audio.input]
-price = 1.5
-cache = { read = 0.075 }
-
-[cost.image.input]
-price = 1.5
-
-[cost.web_search]
-price = 14
+price = 7.9125
+reasoning = 7.9125

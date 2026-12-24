@@ -1,3 +1,6 @@
+# Price feed: OpenRouter GET /api/v1/models (public price list), checked 2026-12-24.
+# Price feed: only [cost] is ours, written by local/script/apply-static.ts; the rest is upstream's.
+# Price feed: USD list prices. Times 1.055 for the host's fee.
 # OpenRouter alias currently routes to google/gemini-4-carbon (alias_target.slug in https://openrouter.ai/api/v1/models?output_modalities=text,decisions, checked 2026-12-14).
 # https://openrouter.ai/~google/gemini-pro-latest
 # Prices are flat ($4 input, $0.20 cache read, $20 output per 1M); the catalog row lists no context overrides.
@@ -38,19 +41,9 @@ sdk = { aisdk = "@ai-sdk/openai", opencodeai = "@opencode/ai/providers/openai-co
 sdk = { aisdk = "@ai-sdk/anthropic", opencodeai = "@opencode/ai/providers/anthropic-compatible" }
 
 [cost.text.input]
-price = 4
-cache = { read = 0.2 }
+price = 4.22
+cache = { read = 0.211 }
 
 [cost.text.output]
-price = 20
-reasoning = 20
-
-[cost.image.input]
-price = 4
-
-[cost.audio.input]
-price = 4
-cache = { read = 0.2 }
-
-[cost.web_search]
-price = 14
+price = 21.1
+reasoning = 21.1
