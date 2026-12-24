@@ -1,3 +1,7 @@
+# Price feed: Alibaba Model Studio GET /api/v1/models (international), checked 2026-12-24.
+# Price feed: only [cost] is ours, written by local/script/apply-static.ts; the rest is upstream's.
+# Price feed: USD list prices of the international (Singapore) region.
+# Price feed: off-peak price now (22:00-08:00 UTC+8); the peak price is input 0.3, output 1.2.
 # Sources (accessed 2026-12-15):
 # - Price (Singapore, International scope): https://docs.qwencloud.com/developer-guides/getting-started/model-prices.md
 #   deepseek-v4.1-flash-1214: input peak $0.3 / off-peak $0.15, output peak $1.2 / off-peak $0.6 per 1M tokens.
@@ -42,15 +46,8 @@ base_url = "https://dashscope-intl.aliyuncs.com/apps/anthropic/v1"
 sdk = { aisdk = "@ai-sdk/anthropic", opencodeai = "@opencode/ai/providers/alibaba/messages" }
 
 [cost.text.input]
-price = 0.3
-cache = { read = 0.006 }
+price = 0.15
+cache = { read = 0.003 }
 
 [cost.text.output]
-price = 1.2
-
-[cost.web_search]
-price = 10
-
-[[cost.multipliers]]
-when = { not = { utc_days = { in = ["mon", "tue", "wed", "thu", "fri"] }, not = { holiday = { equals = "CN" } }, any = [{ all = [{ utc_hours = { gte = "01:00" } }, { utc_hours = { lt = "04:00" } }] }, { all = [{ utc_hours = { gte = "06:00" } }, { utc_hours = { lt = "10:00" } }] }] } }
-factor = { text = 0.5 }
+price = 0.6

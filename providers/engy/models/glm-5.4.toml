@@ -1,3 +1,6 @@
+# Price feed: Engy GET /v1/models (public price list), checked 2026-12-24.
+# Price feed: only [cost] is ours, written by local/script/apply-static.ts; the rest is upstream's.
+# Price feed: USD list prices.
 # Effort: reasoning_effort = low|high|max (always on; no toggle)
 # Prices, modalities and limits: https://api.engy.ai/v1/models, https://engy.ai/pricing?model=glm-5.4 and
 # https://engy.ai/docs/get-started/models-and-pricing (accessed 2026-12-24): $0.70 input, $0.13 cached input,

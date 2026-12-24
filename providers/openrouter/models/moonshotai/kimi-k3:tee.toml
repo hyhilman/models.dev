@@ -1,3 +1,6 @@
+# Price feed: OpenRouter GET /api/v1/models (public price list), checked 2026-12-24.
+# Price feed: only [cost] is ours, written by local/script/apply-static.ts; the rest is upstream's.
+# Price feed: USD list prices. Times 1.055 for the host's fee.
 # Capabilities the catalog doesn't state (capabilities.tools.choice, api.chat-completions.compatibility.reasoning_field, api.chat-completions.capabilities.system_updates) come from moonshotai/kimi-k2.6, this host's previous model in the family.
 schema = 2
 base_model = "moonshotai/kimi-k3"
@@ -24,8 +27,8 @@ sdk = { aisdk = "@ai-sdk/openai", opencodeai = "@opencode/ai/providers/openai-co
 sdk = { aisdk = "@ai-sdk/anthropic", opencodeai = "@opencode/ai/providers/anthropic-compatible" }
 
 [cost.text.input]
-price = 1.85
-cache = { read = 0.140045 }
+price = 1.95175
+cache = { read = 0.147747 }
 
 [cost.text.output]
-price = 9.5
+price = 10.0225

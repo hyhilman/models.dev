@@ -1,3 +1,7 @@
+# Price feed: OpenCode Go model list (https://opencode.ai/zen/go/v1/models), checked 2026-12-24.
+# Price feed: only [cost] is ours, written by local/script/apply-static.ts; the rest is upstream's.
+# Price feed: prices from each model's own cost in the list, https://opencode.ai/zen/go/v1/models.
+# Price feed: off-peak price now; the peak price (01:00-04:00 UTC Mon-Fri, 06:00-10:00 UTC Mon-Fri) is input 0.6, output 2.4.
 # Serves DeepSeek-V4.1-Flash-1214, the December 14 build, on OpenCode's own B300 "Fast" capacity.
 # Pricing and endpoint (Chat Completions): https://opencode.ai/docs/console/go/
 # Go lists Off-Peak and Peak prices; Peak is 01:00-04:00 and 06:00-10:00 UTC, Monday through Friday, and every other hour is Off-Peak.
@@ -28,7 +32,3 @@ cache = { read = 0.006 }
 
 [cost.text.output]
 price = 1.2
-
-[[cost.multipliers]]
-when = { utc_days = { in = ["mon", "tue", "wed", "thu", "fri"] }, any = [{ all = [{ utc_hours = { gte = "01:00" } }, { utc_hours = { lt = "04:00" } }] }, { all = [{ utc_hours = { gte = "06:00" } }, { utc_hours = { lt = "10:00" } }] }] }
-factor = 2

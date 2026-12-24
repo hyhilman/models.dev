@@ -1,3 +1,6 @@
+# Price feed: OpenRouter GET /api/v1/models (public price list), checked 2026-12-24.
+# Price feed: only [cost] is ours, written by local/script/apply-static.ts; the rest is upstream's.
+# Price feed: USD list prices. Times 1.055 for the host's fee.
 # Sources (accessed 2026-12-22):
 # - https://openrouter.ai/api/v1/models/subquadratic/subq-savant-1.5: context 4,194,304, max completion tokens 32,768,
 #   input text/image/file, output text, pricing $0.05 input / $0.005 cached / $0.25 output / $0.10 image input
@@ -28,11 +31,8 @@ sdk = { aisdk = "@ai-sdk/openai", opencodeai = "@opencode/ai/providers/openai-co
 sdk = { aisdk = "@ai-sdk/anthropic", opencodeai = "@opencode/ai/providers/anthropic-compatible" }
 
 [cost.text.input]
-price = 0.05
-cache = { read = 0.005 }
+price = 0.05275
+cache = { read = 0.005275 }
 
 [cost.text.output]
-price = 0.25
-
-[cost.image.input]
-price = 0.1
+price = 0.26375

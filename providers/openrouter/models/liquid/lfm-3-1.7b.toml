@@ -1,3 +1,6 @@
+# Price feed: OpenRouter GET /api/v1/models (public price list), checked 2026-12-24.
+# Price feed: only [cost] is ours, written by local/script/apply-static.ts; the rest is upstream's.
+# Price feed: USD list prices. Times 1.055 for the host's fee.
 # Mid-conversation (Chat Completions): system_updates = true, as on liquid/lfm-2.5-24b-a2b.toml (this host's previous LFM, same Liquid upstream). Live 2026-12-15 on liquid/lfm-3-1.7b (Liquid): after two warm-up calls (10,240 of 10,434 prompt tokens cached), prefix + assistant turn + late system message ("reply only with BANANA") + user turn read 10,240 of 10,476 cached and answered BANANA, twice.
 # effort_updates and tools.updates left out: no per-turn effort control, and Chat Completions rejects tool_addition/tool_removal for non-Claude-4.8+ models.
 # Per API: system_updates on [api.chat-completions] only, where it was tested. Responses and Messages are untested for this model.
@@ -23,8 +26,8 @@ sdk = { aisdk = "@ai-sdk/openai", opencodeai = "@opencode/ai/providers/openai-co
 sdk = { aisdk = "@ai-sdk/anthropic", opencodeai = "@opencode/ai/providers/anthropic-compatible" }
 
 [cost.text.input]
-price = 0.08
-cache = { read = 0.02 }
+price = 0.0844
+cache = { read = 0.0211 }
 
 [cost.text.output]
-price = 0.2
+price = 0.211

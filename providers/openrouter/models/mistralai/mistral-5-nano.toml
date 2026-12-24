@@ -1,3 +1,6 @@
+# Price feed: OpenRouter GET /api/v1/models (public price list), checked 2026-12-24.
+# Price feed: only [cost] is ours, written by local/script/apply-static.ts; the rest is upstream's.
+# Price feed: USD list prices. Times 1.055 for the host's fee.
 # Mid-conversation (Chat Completions, live 2026-12-18, pinned with provider.only = ["Mistral"], its only endpoint): system_updates on [api.chat-completions]: a role "system" message after the assistant turn keeps the cached prefix (prompt/cached tokens, control -> late: 12659/12288 -> 12679/12288 on both runs) and was followed on the second run (BANANA), as on mistralai/mistral-5-flash.toml. Older Mistral models hoisted it on 2026-10-19; Mistral 5 keeps the prefix.
 # Per API: system_updates on [api.chat-completions] only, where it was tested. Responses and Messages are untested for this model.
 schema = 2
@@ -20,8 +23,8 @@ sdk = { aisdk = "@ai-sdk/openai", opencodeai = "@opencode/ai/providers/openai-co
 sdk = { aisdk = "@ai-sdk/anthropic", opencodeai = "@opencode/ai/providers/anthropic-compatible" }
 
 [cost.text.input]
-price = 0.042
-cache = { read = 0.005 }
+price = 0.04431
+cache = { read = 0.005275 }
 
 [cost.text.output]
-price = 0.12
+price = 0.1266
