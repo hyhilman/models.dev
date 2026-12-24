@@ -398,6 +398,13 @@ export function failTail(events: readonly string[], out: string): string {
 }
 
 /**
+ * How long one run may take before it is killed. Without it, runIn uses the engine's 5-minute
+ * default: from 2026-12-23 a sync (70 picked commits, validate, tests, the site build, the push)
+ * took 4:45 to 5:00, so it was killed at 5:00 and failed with its last event as the reason.
+ */
+export const RUN_TIMEOUT_MS: Record<Task, number> = { static: 15 * 60_000, sync: 30 * 60_000 };
+
+/**
  * `appToken` mints a push token of the app the instance acts as, or answers null when no app is
  * set. The plugin passes it, so this file needs no engine code and its tests run under bun.
  */
@@ -407,10 +414,10 @@ export async function runPriceTask(ctx: JobContext, task: Task, appToken: () => 
   ctx.log.info("start", { task, dryRun: run.dryRun, push: run.appToken !== null ? "app" : run.sshDir !== null ? "ssh" : run.ghDir !== null ? "gh" : "none" });
   const env: Record<string, string> = { ...run.keys };
   if (run.appToken !== null) env[APP_TOKEN_IN_CONTAINER] = run.appToken;
-  const r = ctx.runIn(ctx.root, "docker", dockerArgs(run), env);
+  const r = ctx.runIn(ctx.root, "docker", dockerArgs(run), env, RUN_TIMEOUT_MS[task]);
   const events = eventLines(r.out);
   for (const line of events) ctx.log.raw(line);
-  const tail = r.ok ? null : failTail(events, r.out);
+  const tail = r.ok ? null : r.timedOut ? `event=job.timeout minutes=${RUN_TIMEOUT_MS[task] / 60_000}` : failTail(events, r.out);
   if (!run.dryRun) {
     const { body, open, changes } = report(task, events, tail, readAlerts(ctx.root));
     // Saved before the send: a failed send must not repeat the same report every minute.

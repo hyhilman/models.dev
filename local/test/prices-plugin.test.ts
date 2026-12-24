@@ -1,5 +1,5 @@
 import { expect, test } from "bun:test";
-import { addChanges, APP_TOKEN_IN_CONTAINER, digestStep, dockerArgs, eventLines, failTail, fetchMinutes, GH_IN_CONTAINER, keys, lastSlot, type PriceRun, report, SSH_IN_CONTAINER } from "../doppelganger/tools/prices/run.ts";
+import { addChanges, PRICES_DRY_RUN_ENV, RUN_TIMEOUT_MS, runPriceTask, APP_TOKEN_IN_CONTAINER, digestStep, dockerArgs, eventLines, failTail, fetchMinutes, GH_IN_CONTAINER, keys, lastSlot, type PriceRun, report, SSH_IN_CONTAINER } from "../doppelganger/tools/prices/run.ts";
 
 const base: PriceRun = {
   task: "static",
@@ -143,4 +143,25 @@ test("the digest: one line per model, first old price to last new, 4 times a day
   const send = digestStep(wait.digest, [], new Date("2026-11-15T11:01:00Z"));
   expect(send.body).toBe("💲 o\nm: input 1→2");
   expect(send.digest.pending).toEqual([]);
+});
+
+// From 2026-12-23 a sync took about 5 minutes, and runIn's 5-minute default killed it.
+test("each task runs with its own timeout, and a timeout names itself", async () => {
+  const seen: (number | undefined)[] = [];
+  const errors: unknown[] = [];
+  const ctx = {
+    root: "/home/u/models.dev",
+    path: (...p: string[]) => ["/home/u/models.dev", ...p].join("/"),
+    env: { str: (s: { key: string; default?: string }) => (s.key === PRICES_DRY_RUN_ENV.key ? "1" : (s.default ?? "")) },
+    log: { info: () => {}, warn: () => {}, raw: () => {}, error: (_e: string, f: unknown) => errors.push(f) },
+    notify: async () => ({ ok: true }),
+    runIn: (_d: string, _c: string, _a: readonly string[], _e?: Record<string, string>, t?: number) => {
+      seen.push(t);
+      return { ok: false, out: "event=site.published head=abc files=1\n", timedOut: true };
+    },
+  } as unknown as Parameters<typeof runPriceTask>[0];
+  await expect(runPriceTask(ctx, "sync")).rejects.toThrow("event=job.timeout minutes=30");
+  await expect(runPriceTask(ctx, "static")).rejects.toThrow("event=job.timeout minutes=15");
+  expect(seen).toEqual([RUN_TIMEOUT_MS.sync, RUN_TIMEOUT_MS.static]);
+  expect(RUN_TIMEOUT_MS.sync).toBeGreaterThan(5 * 60_000);
 });
