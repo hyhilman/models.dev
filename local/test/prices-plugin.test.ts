@@ -1,11 +1,12 @@
 import { expect, test } from "bun:test";
-import { addChanges, PRICES_DRY_RUN_ENV, RUN_TIMEOUT_MS, runPriceTask, APP_TOKEN_IN_CONTAINER, digestStep, dockerArgs, eventLines, failTail, fetchMinutes, GH_IN_CONTAINER, keys, lastSlot, type PriceRun, report, SSH_IN_CONTAINER } from "../doppelganger/tools/prices/run.ts";
+import { addChanges, PRICES_DRY_RUN_ENV, RUN_TIMEOUT_MS, runPriceTask, APP_TOKEN_IN_CONTAINER, digestStep, directRun, dockerArgs, eventLines, failTail, fetchMinutes, GH_IN_CONTAINER, keys, lastSlot, type PriceRun, report, SSH_IN_CONTAINER } from "../doppelganger/tools/prices/run.ts";
 
 const base: PriceRun = {
   task: "static",
   repo: "/home/u/models.dev",
   staticDir: "/home/u/.price-router/static",
   image: "tools:1",
+  direct: false,
   gitName: "n",
   gitEmail: "e@x",
   ghDir: null,
@@ -164,4 +165,45 @@ test("each task runs with its own timeout, and a timeout names itself", async ()
   await expect(runPriceTask(ctx, "static")).rejects.toThrow("event=job.timeout minutes=15");
   expect(seen).toEqual([RUN_TIMEOUT_MS.sync, RUN_TIMEOUT_MS.static]);
   expect(RUN_TIMEOUT_MS.sync).toBeGreaterThan(5 * 60_000);
+});
+
+test("a direct run names the same script and settings, with no docker and no mount", () => {
+  const r = directRun({ ...base, task: "sync", push: true, ghDir: "/p/gh/me", sshDir: "/p/ssh/deploy" });
+  expect(r.args).toEqual(["local/script/job.sh", "sync"]);
+  expect(r.env).toMatchObject({ PRICE_STATIC_DIR: base.staticDir, PRICE_FETCH_MINUTES: "10", PRICE_PUSH: "1", GIT_AUTHOR_NAME: "n", GIT_COMMITTER_EMAIL: "e@x" });
+  // Nothing is mounted, so a login and a key are named by their own paths.
+  expect(r.env.GH_CONFIG_DIR).toBe("/p/gh/me");
+  expect(r.env.PRICE_SSH_DIR).toBe("/p/ssh/deploy");
+});
+
+test("a direct dry run never pushes, and the app token wins over the key and the login", () => {
+  const dry = directRun({ ...base, push: true, dryRun: true }).env;
+  expect(dry.PRICE_DRY_RUN).toBe("1");
+  expect(dry.PRICE_PUSH).toBeUndefined();
+  const app = directRun({ ...base, push: true, appToken: "ghs_secret", ghDir: "/p/gh/me", sshDir: "/p/ssh/deploy" }).env;
+  expect(app.GH_CONFIG_DIR).toBeUndefined();
+  expect(app.PRICE_SSH_DIR).toBeUndefined();
+  // The token's value is the caller's to pass: it is in no value this function builds.
+  expect(JSON.stringify(app)).not.toContain("ghs_secret");
+});
+
+test("PRICES_DIRECT=1 starts bash with the keys and the app token in its env, and never docker", async () => {
+  const calls: { cmd: string; args: string[]; env: Record<string, string> }[] = [];
+  const set: Record<string, string> = { PRICES_DIRECT: "1", PRICES_DRY_RUN: "0", PRICES_PUSH: "1", PRICES_FETCH_MINUTES: "10", PRICES_SUMOPOD_API_KEY: "sk-secret" };
+  const ctx = {
+    root: "/r",
+    env: { str: (spec: { key: string; default?: string }) => set[spec.key] ?? spec.default ?? "" },
+    path: (...p: string[]) => ["/r", ...p].join("/"),
+    log: { info() {}, raw() {}, warn() {}, error() {} },
+    runIn: (_root: string, cmd: string, args: string[], env: Record<string, string>) => {
+      calls.push({ cmd, args, env });
+      return { ok: false, out: "event=static.error why=stop-here\n", timedOut: false };
+    },
+  } as unknown as Parameters<typeof runPriceTask>[0];
+  // The run fails on purpose, so the test stops before the report is written or sent.
+  await runPriceTask(ctx, "static", async () => "ghs_app").catch(() => {});
+  expect(calls.length).toBe(1);
+  expect(calls[0]!.cmd).toBe("bash");
+  expect(calls[0]!.args).toEqual(["local/script/job.sh", "static"]);
+  expect(calls[0]!.env).toMatchObject({ SUMOPOD_API_KEY: "sk-secret", [APP_TOKEN_IN_CONTAINER]: "ghs_app", PRICE_PUSH: "1" });
 });

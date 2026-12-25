@@ -19,6 +19,11 @@ export const PRICES_IMAGE_ENV: EnvSpec = {
   default: "models-dev-router-tools:bun1.3.0",
   why: "the tools image (pinned Bun, git, gh) built from local/docker/Dockerfile",
 };
+export const PRICES_DIRECT_ENV: EnvSpec = {
+  key: "PRICES_DIRECT",
+  default: "0",
+  why: "1 = run the job script in the supervisor's own container, with no docker; for a pod, which has no Docker daemon. That container must hold bun, git, gh and flock",
+};
 export const PRICES_GIT_NAME_ENV: EnvSpec = {
   key: "PRICES_GIT_NAME",
   default: "price-router",
@@ -123,6 +128,7 @@ export const KEY_ENVS: Readonly<Record<string, EnvSpec>> = {
 export const PRICES_ENV: readonly EnvSpec[] = [
   PRICES_STATIC_DIR_ENV,
   PRICES_IMAGE_ENV,
+  PRICES_DIRECT_ENV,
   PRICES_GIT_NAME_ENV,
   PRICES_GIT_EMAIL_ENV,
   PRICES_GH_ENV,
@@ -140,6 +146,8 @@ export interface PriceRun {
   readonly repo: string;
   readonly staticDir: string;
   readonly image: string;
+  /** True: the job script runs in this process's own container, with no docker. */
+  readonly direct: boolean;
   readonly gitName: string;
   readonly gitEmail: string;
   /** Host path of a gh login, or null for none. */
@@ -188,6 +196,27 @@ export function dockerArgs(p: PriceRun): string[] {
   return args;
 }
 
+/**
+ * The same run with no docker: the script and the env it reads. Nothing is mounted, so a login or
+ * a key is named by its own path. The keys and the app token are not here: the caller passes their
+ * values, as it does for docker.
+ */
+export function directRun(p: PriceRun): { args: string[]; env: Record<string, string> } {
+  const env: Record<string, string> = { PRICE_STATIC_DIR: p.staticDir, PRICE_FETCH_MINUTES: String(p.fetchMinutes) };
+  for (const k of ["AUTHOR", "COMMITTER"]) {
+    env[`GIT_${k}_NAME`] = p.gitName;
+    env[`GIT_${k}_EMAIL`] = p.gitEmail;
+  }
+  if (p.dryRun) env.PRICE_DRY_RUN = "1";
+  // A dry run never pushes, whatever PRICES_PUSH says.
+  if (p.push && !p.dryRun) env.PRICE_PUSH = "1";
+  if (p.appToken === null) {
+    if (p.ghDir !== null) env.GH_CONFIG_DIR = p.ghDir;
+    if (p.sshDir !== null) env.PRICE_SSH_DIR = p.sshDir;
+  }
+  return { args: ["local/script/job.sh", p.task], env };
+}
+
 /** A whole number of minutes, 0 or more. Anything else is a typo, so it stops the job. */
 export function fetchMinutes(v: string): number {
   if (!/^\d+$/.test(v.trim())) throw new Error(`PRICES_FETCH_MINUTES must be a whole number of minutes, got "${v}"`);
@@ -206,6 +235,7 @@ export function priceRun(ctx: JobContext, task: Task, appToken: string | null = 
     repo: ctx.root,
     staticDir: ctx.env.str(PRICES_STATIC_DIR_ENV).trim(),
     image: ctx.env.str(PRICES_IMAGE_ENV),
+    direct: ctx.env.str(PRICES_DIRECT_ENV) === "1",
     gitName: ctx.env.str(PRICES_GIT_NAME_ENV),
     gitEmail: ctx.env.str(PRICES_GIT_EMAIL_ENV),
     ghDir: gh === "" ? null : ctx.path(".doppelganger", "creds", "gh", gh),
@@ -414,7 +444,10 @@ export async function runPriceTask(ctx: JobContext, task: Task, appToken: () => 
   ctx.log.info("start", { task, dryRun: run.dryRun, push: run.appToken !== null ? "app" : run.sshDir !== null ? "ssh" : run.ghDir !== null ? "gh" : "none" });
   const env: Record<string, string> = { ...run.keys };
   if (run.appToken !== null) env[APP_TOKEN_IN_CONTAINER] = run.appToken;
-  const r = ctx.runIn(ctx.root, "docker", dockerArgs(run), env, RUN_TIMEOUT_MS[task]);
+  const direct = run.direct ? directRun(run) : null;
+  const r = direct !== null
+    ? ctx.runIn(ctx.root, "bash", direct.args, { ...direct.env, ...env }, RUN_TIMEOUT_MS[task])
+    : ctx.runIn(ctx.root, "docker", dockerArgs(run), env, RUN_TIMEOUT_MS[task]);
   const events = eventLines(r.out);
   for (const line of events) ctx.log.raw(line);
   const tail = r.ok ? null : r.timedOut ? `event=job.timeout minutes=${RUN_TIMEOUT_MS[task] / 60_000}` : failTail(events, r.out);
