@@ -1,3 +1,6 @@
+# Price feed: OpenCode Go model list (https://opencode.ai/zen/go/v1/models), checked 2026-12-25.
+# Price feed: only [cost] is ours, written by local/script/apply-static.ts; the rest is upstream's.
+# Price feed: prices from each model's own cost in the list, https://opencode.ai/zen/go/v1/models.
 # Serves Kimi K3.1 Pro on OpenCode's own B300 "Fast" capacity (with standard Go Kimi K3.1 Pro fallback).
 # Pricing and endpoint (Chat Completions): https://opencode.ai/docs/console/go/
 # Pricing: 2x standard Go kimi-k3.1-pro (input 4, cache read 0.4, cache write 4, output 20 per 1M; set 2026-12-20).

@@ -1,3 +1,6 @@
+# Price feed: OpenRouter GET /api/v1/models (public price list), checked 2026-12-25.
+# Price feed: only [cost] is ours, written by local/script/apply-static.ts; the rest is upstream's.
+# Price feed: USD list prices. Times 1.055 for the host's fee.
 # Mid-conversation: system_updates unset. This alias now redirects to deepseek/deepseek-v4.1-flash-1214:tee, served by Tinfoil (live 2026-12-18); that route wasn't probed for placement and OpenRouter documents nothing for it.
 schema = 2
 name = "DeepSeek Flash Latest (TEE)"
@@ -29,8 +32,8 @@ sdk = { aisdk = "@ai-sdk/openai", opencodeai = "@opencode/ai/providers/openai-co
 sdk = { aisdk = "@ai-sdk/anthropic", opencodeai = "@opencode/ai/providers/anthropic-compatible" }
 
 [cost.text.input]
-price = 0.21
-cache = { read = 0.0021 }
+price = 0.22155
+cache = { read = 0.0022155 }
 
 [cost.text.output]
-price = 1.1
+price = 1.1605

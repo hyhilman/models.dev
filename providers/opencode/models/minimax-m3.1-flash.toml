@@ -1,3 +1,6 @@
+# Price feed: OpenCode Zen model list (https://opencode.ai/zen/v1/models), checked 2026-12-25.
+# Price feed: only [cost] is ours, written by local/script/apply-static.ts; the rest is upstream's.
+# Price feed: prices from OpenCode's docs source, https://raw.githubusercontent.com/anomalyco/opencode/dev/services/site/src/docs/content/console/models.mdx.
 # Pricing and endpoint (Chat Completions): https://opencode.ai/v2/docs/console/models/ (Zen list price from 2026-12-20).
 # Live 2026-12-20: streaming, a tool call and reasoning at high effort pass on Zen.
 # Effort: reasoning_effort = low|medium|high|xhigh|max, as providers/togetherai/models/MiniMaxAI/MiniMax-M3.1-Flash.toml (same upstream).

@@ -1,3 +1,7 @@
+# Price feed: Alibaba Model Studio GET /api/v1/models (international), checked 2026-12-25.
+# Price feed: only [cost] is ours, written by local/script/apply-static.ts; the rest is upstream's.
+# Price feed: USD list prices of the international (Singapore) region.
+# Price feed: peak price now; off-peak (22:00-08:00 UTC+8) is input 0.15, output 0.6.
 # Sources (accessed 2026-12-15):
 # - Price (Singapore, International scope): https://docs.qwencloud.com/developer-guides/getting-started/model-prices.md
 #   deepseek-v4.1-flash-1214: input peak $0.3 / off-peak $0.15, output peak $1.2 / off-peak $0.6 per 1M tokens.
@@ -47,10 +51,3 @@ cache = { read = 0.006 }
 
 [cost.text.output]
 price = 1.2
-
-[cost.web_search]
-price = 10
-
-[[cost.multipliers]]
-when = { not = { utc_days = { in = ["mon", "tue", "wed", "thu", "fri"] }, not = { holiday = { equals = "CN" } }, any = [{ all = [{ utc_hours = { gte = "01:00" } }, { utc_hours = { lt = "04:00" } }] }, { all = [{ utc_hours = { gte = "06:00" } }, { utc_hours = { lt = "10:00" } }] }] } }
-factor = { text = 0.5 }

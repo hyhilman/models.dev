@@ -1,3 +1,6 @@
+# Price feed: Alibaba Model Studio GET /api/v1/models (international), checked 2026-12-25.
+# Price feed: only [cost] is ours, written by local/script/apply-static.ts; the rest is upstream's.
+# Price feed: USD list prices of the international (Singapore) region.
 # Sources (accessed 2026-12-15):
 # - Model page: https://docs.qwencloud.com/models/glm-5-2-fast.md (glm-5.2-fast-preview: high-speed GLM-5.2, capabilities aligned
 #   with GLM-5.2; text in/out; function calling, structured output, web search, partial mode and cache supported; max input
@@ -45,6 +48,3 @@ cache = { read = 0.56 }
 
 [cost.text.output]
 price = 8.8
-
-[cost.web_search]
-price = 10

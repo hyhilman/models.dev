@@ -1,3 +1,6 @@
+# Price feed: OpenCode Zen model list (https://opencode.ai/zen/v1/models), checked 2026-12-25.
+# Price feed: only [cost] is ours, written by local/script/apply-static.ts; the rest is upstream's.
+# Price feed: prices from OpenCode's docs source, https://raw.githubusercontent.com/anomalyco/opencode/dev/services/site/src/docs/content/console/models.mdx.
 # Pricing: https://platform.claude.com/docs/en/about-claude/pricing#model-pricing and https://platform.claude.com/docs/en/models/opus-5-6/overview
 # Endpoint (Anthropic Messages): https://opencode.ai/v2/docs/console/models/
 # Effort: output_config.effort = low|medium|high|xhigh|max; default medium follows providers/anthropic/models/claude-opus-5-6.toml (Zen passes requests through; https://platform.claude.com/docs/en/build-with-claude/effort). Adaptive thinking is always on (no toggle); thinking text needs thinking.display = "summarized" (live through Zen 2026-12-21: thinking_delta returned with it).
@@ -26,7 +29,3 @@ cache = { read = 0.2, write = 5 }
 
 [cost.text.output]
 price = 20
-
-[[cost.multipliers]]
-when = { batch = { equals = true } }
-factor = { text = 0.5 }

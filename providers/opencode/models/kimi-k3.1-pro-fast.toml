@@ -1,3 +1,6 @@
+# Price feed: OpenCode Zen model list (https://opencode.ai/zen/v1/models), checked 2026-12-25.
+# Price feed: only [cost] is ours, written by local/script/apply-static.ts; the rest is upstream's.
+# Price feed: prices from OpenCode's docs source, https://raw.githubusercontent.com/anomalyco/opencode/dev/services/site/src/docs/content/console/models.mdx.
 # Serves Kimi K3.1 Pro on OpenCode's own B300 "Fast" capacity (with standard Zen Kimi K3.1 Pro fallback).
 # Pricing: 2x standard Zen kimi-k3.1-pro (input 4, cache read 0.4, cache write 4, output 20 per 1M; set 2026-12-19).
 # Endpoint (Chat Completions): https://opencode.ai/inference/openai/v1

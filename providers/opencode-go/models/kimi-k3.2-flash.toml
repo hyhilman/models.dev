@@ -1,3 +1,6 @@
+# Price feed: OpenCode Go model list (https://opencode.ai/zen/go/v1/models), checked 2026-12-25.
+# Price feed: only [cost] is ours, written by local/script/apply-static.ts; the rest is upstream's.
+# Price feed: prices from each model's own cost in the list, https://opencode.ai/zen/go/v1/models.
 # Verified on OpenCode Go 2026-12-22: tool round trip, reasoning_effort low/high/max, reasoning_content on follow-up turns,
 #   prompt caching, image and video input, strict json_schema; temperature other than 1 is rejected upstream.
 # Pricing and endpoint (Chat Completions): https://opencode.ai/v2/docs/console/go/ (Go list price at launch, official Kimi list price without discount).

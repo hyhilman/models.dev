@@ -1,3 +1,6 @@
+# Price feed: OpenRouter GET /api/v1/models (public price list), checked 2026-12-25.
+# Price feed: only [cost] is ours, written by local/script/apply-static.ts; the rest is upstream's.
+# Price feed: USD list prices. Times 1.055 for the host's fee.
 # Mid-conversation (Chat Completions, live 2026-12-16, pinned with provider.only = ["Z.AI"], its only endpoint): system_updates on [api.chat-completions]: a role "system" message after the assistant turn keeps the cached prefix and is followed (prompt/cached tokens, control -> late: 10449/10432 -> 10476/10432; the model replied BANANA as told).
 # Per API: system_updates on [api.chat-completions] only, where it was tested. Responses and Messages are untested for this model.
 schema = 2
@@ -26,8 +29,8 @@ sdk = { aisdk = "@ai-sdk/openai", opencodeai = "@opencode/ai/providers/openai-co
 sdk = { aisdk = "@ai-sdk/anthropic", opencodeai = "@opencode/ai/providers/anthropic-compatible" }
 
 [cost.text.input]
-price = 0.37
-cache = { read = 0.075 }
+price = 0.39035
+cache = { read = 0.079125 }
 
 [cost.text.output]
-price = 1.25
+price = 1.31875

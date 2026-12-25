@@ -1,3 +1,6 @@
+# Price feed: OpenRouter GET /api/v1/models (public price list), checked 2026-12-25.
+# Price feed: only [cost] is ours, written by local/script/apply-static.ts; the rest is upstream's.
+# Price feed: USD list prices. Times 1.055 for the host's fee.
 # Capabilities the catalog doesn't state (api.chat-completions.compatibility.reasoning_field, api.chat-completions.capabilities.system_updates) come from z-ai/glm-5.2, this host's previous model in the family.
 schema = 2
 base_model = "zhipuai/glm-5.3"
@@ -24,8 +27,8 @@ sdk = { aisdk = "@ai-sdk/openai", opencodeai = "@opencode/ai/providers/openai-co
 sdk = { aisdk = "@ai-sdk/anthropic", opencodeai = "@opencode/ai/providers/anthropic-compatible" }
 
 [cost.text.input]
-price = 1.8
-cache = { read = 0.45 }
+price = 1.899
+cache = { read = 0.47475 }
 
 [cost.text.output]
-price = 5.75
+price = 6.06625

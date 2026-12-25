@@ -1,3 +1,6 @@
+# Price feed: OpenRouter GET /api/v1/models (public price list), checked 2026-12-25.
+# Price feed: only [cost] is ours, written by local/script/apply-static.ts; the rest is upstream's.
+# Price feed: USD list prices. Times 1.055 for the host's fee.
 # Mid-conversation (Chat Completions): system_updates on [api.chat-completions], as on baidu/ernie-5.5-flash-preview.toml (this host's previous ERNIE model, same Baidu endpoint, live 2026-12-16). Baidu is this model's only endpoint (https://openrouter.ai/api/v1/models/baidu/ernie-light-dt-1.0-intl/endpoints, 2026-12-18).
 # Per API: system_updates on [api.chat-completions] only, where it was tested. Responses and Messages are untested for this model.
 schema = 2
@@ -31,8 +34,8 @@ sdk = { aisdk = "@ai-sdk/openai", opencodeai = "@opencode/ai/providers/openai-co
 sdk = { aisdk = "@ai-sdk/anthropic", opencodeai = "@opencode/ai/providers/anthropic-compatible" }
 
 [cost.text.input]
-price = 1.13
-cache = { read = 0.113 }
+price = 1.19215
+cache = { read = 0.119215 }
 
 [cost.text.output]
-price = 3.94
+price = 4.1567

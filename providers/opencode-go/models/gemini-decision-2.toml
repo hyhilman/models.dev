@@ -1,3 +1,6 @@
+# Price feed: OpenCode Go model list (https://opencode.ai/zen/go/v1/models), checked 2026-12-25.
+# Price feed: only [cost] is ours, written by local/script/apply-static.ts; the rest is upstream's.
+# Price feed: prices from each model's own cost in the list, https://opencode.ai/zen/go/v1/models.
 # Same System One route and media in state as gemini-decision-1 on OpenCode Go.
 # https://aistudio.google.com/docs/pricing#gemini-decision-2: $0.10/M input tokens for all modalities, no output tokens.
 schema = 2

@@ -1,3 +1,6 @@
+# Price feed: OpenRouter GET /api/v1/models (public price list), checked 2026-12-25.
+# Price feed: only [cost] is ours, written by local/script/apply-static.ts; the rest is upstream's.
+# Price feed: USD list prices. Times 1.055 for the host's fee.
 # Mid-conversation (Chat Completions): system_updates on [api.chat-completions]. This alias's current alias_target is z-ai/glm-5.3 (https://openrouter.ai/api/v1/models, checked 2026-12-21); backfilled from z-ai/glm-5.3:tee.toml and ~z-ai/glm-latest.toml on this host.
 # Per API: system_updates on [api.chat-completions] only; Responses and Messages are untested for this model.
 schema = 2
@@ -31,8 +34,8 @@ sdk = { aisdk = "@ai-sdk/openai", opencodeai = "@opencode/ai/providers/openai-co
 sdk = { aisdk = "@ai-sdk/anthropic", opencodeai = "@opencode/ai/providers/anthropic-compatible" }
 
 [cost.text.input]
-price = 1.8
-cache = { read = 0.45 }
+price = 1.899
+cache = { read = 0.47475 }
 
 [cost.text.output]
-price = 5.75
+price = 6.06625

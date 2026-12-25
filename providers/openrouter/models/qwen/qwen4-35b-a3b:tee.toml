@@ -1,3 +1,6 @@
+# Price feed: OpenRouter GET /api/v1/models (public price list), checked 2026-12-25.
+# Price feed: only [cost] is ours, written by local/script/apply-static.ts; the rest is upstream's.
+# Price feed: USD list prices. Times 1.055 for the host's fee.
 # Mid-conversation (Chat Completions, live 2026-12-16, pinned with provider.only): system_updates unset: Chutes, its only endpoint, reported no cached tokens on any request, and the model refused the late instruction.
 schema = 2
 base_model = "alibaba/qwen4-35b-a3b"
@@ -18,8 +21,8 @@ sdk = { aisdk = "@ai-sdk/openai", opencodeai = "@opencode/ai/providers/openai-co
 sdk = { aisdk = "@ai-sdk/anthropic", opencodeai = "@opencode/ai/providers/anthropic-compatible" }
 
 [cost.text.input]
-price = 0.029
-cache = { read = 0.00145 }
+price = 0.030595
+cache = { read = 0.00152975 }
 
 [cost.text.output]
-price = 0.175
+price = 0.184625

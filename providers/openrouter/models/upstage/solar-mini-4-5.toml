@@ -1,3 +1,6 @@
+# Price feed: OpenRouter GET /api/v1/models (public price list), checked 2026-12-25.
+# Price feed: only [cost] is ours, written by local/script/apply-static.ts; the rest is upstream's.
+# Price feed: USD list prices. Times 1.055 for the host's fee.
 # Mid-conversation (Chat Completions, live 2026-12-16, pinned with provider.only): system_updates unset: hoisted on Upstage, its only endpoint (11703/11520 control -> 11733/0).
 schema = 2
 base_model = "upstage/solar-mini-4-5"
@@ -17,8 +20,8 @@ sdk = { aisdk = "@ai-sdk/openai", opencodeai = "@opencode/ai/providers/openai-co
 sdk = { aisdk = "@ai-sdk/anthropic", opencodeai = "@opencode/ai/providers/anthropic-compatible" }
 
 [cost.text.input]
-price = 0.03
-cache = { read = 0.003 }
+price = 0.03165
+cache = { read = 0.003165 }
 
 [cost.text.output]
-price = 0.12
+price = 0.1266
