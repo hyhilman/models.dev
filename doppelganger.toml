@@ -13,7 +13,7 @@ plugins = ["ops", "pricefeed"]
 [exec]
 # Our own catalog (local/script/serve.ts, port 7311), so routing and ops-models-sync see our
 # providers and prices. The host's LAN address: the containers cannot reach its 127.0.0.1.
-prices_url = "http://192.168.2.4:7311/api.json"
+prices_url = "https://models.doppelganger.hilman.dev/api.json"
 
 [ntfy]
 # The hub page of this workspace: ntfy alerts carry Continue and Open buttons.
@@ -53,7 +53,7 @@ port = 7371
 [squad]
 # The catalog squad's web Catalog page and routing read. Its default is upstream's
 # https://models.dev/api.json, which lacks our providers (sumopod, sekai-*) and prices.
-prices_url = "http://192.168.2.4:7311/api.json"
+prices_url = "https://models.doppelganger.hilman.dev/api.json"
 
 [db]
 workspace = "models-dev"
