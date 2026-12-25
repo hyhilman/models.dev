@@ -35,6 +35,7 @@ This fork tracks `anomalyco/models.dev` (remote `upstream`, branch `dev`). Our w
 | `local/script/sync-upstream.sh` | Rebases `router` on `upstream/dev` (code commits only, prices written again), checks, keeps the old `router` on failure |
 | `local/script/run.sh` | Runs a command in the Bun image (the host has no Bun) |
 | `local/docker/Dockerfile` | The tools image: pinned Bun, git, gh, flock |
+| `local/docker/k3s.Dockerfile` | The supervisor image for a cluster: the engine plus Bun, for `[prices] direct = 1` (the job script runs in the supervisor's own container, with no docker) |
 | `local/docker/compose.yml` | The local site on `0.0.0.0:7311` |
 | `local/script/serve.ts` | Runs upstream's own `worker.ts` over `local/.site` |
 | `local/script/publish-site.sh` | Builds `packages/web/dist` and swaps it into `local/.site` |
