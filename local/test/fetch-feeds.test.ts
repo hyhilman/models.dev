@@ -1,5 +1,5 @@
 import { expect, test } from "bun:test";
-import { borrowRows, DASHSCOPE_OFFPEAK, dashscopeRows, freeRows, kenariIds, ModelList, money, opencodeDocRows, opencodeListRows, openrouterRows, kenariRows, rateDate, scaleRows, tierStart } from "../script/fetch-feeds.ts";
+import { borrowRows, DASHSCOPE_OFFPEAK, dashscopeRows, freeRows, get, kenariIds, ModelList, money, opencodeDocRows, opencodeListRows, openrouterRows, kenariRows, rateDate, RETRY_AFTER_CAP_MS, RETRY_WAITS_MS, scaleRows, tierStart } from "../script/fetch-feeds.ts";
 import { costDiff, Feed, flatCost, inHours, patchCost, PATCH_MARK, retired, rowCost, Snapshot } from "../script/apply-static.ts";
 import { CostV2 } from "../../packages/core/src/schema-v2.ts";
 import { KEY_ENVS } from "../doppelganger/tools/prices/run.ts";
@@ -433,4 +433,38 @@ test("opencode list: a tier on one side only keeps the other side's base price",
     output: { price: 4, overrides: [{ when: { context: { gt: 200000 } }, price: 6 }] },
   }), now);
   expect(out!.tiers).toEqual([{ size: 200_000, input: 1, output: 6, cache_read: 0.1 }]);
+});
+
+const busyHost = (...answers: [status: number, retryAfter?: string][]) => {
+  const waits: number[] = [];
+  let calls = 0;
+  const io = {
+    fetch: async () => {
+      const [status, after] = answers[Math.min(calls++, answers.length - 1)]!;
+      return new Response("{}", { status, headers: after === undefined ? {} : { "retry-after": after } });
+    },
+    sleep: async (ms: number) => void waits.push(ms),
+  };
+  return { io, waits, calls: () => calls };
+};
+
+test("get tries again on 429 and 503, and waits longer each time", async () => {
+  const h = busyHost([429], [503], [200]);
+  expect((await get("https://x.example", undefined, h.io)).status).toBe(200);
+  expect(h.waits).toEqual(RETRY_WAITS_MS.slice(0, 2));
+});
+
+test("get waits as long as Retry-After asks, up to the cap", async () => {
+  const h = busyHost([429, "3"], [429, "3600"], [200]);
+  await get("https://x.example", undefined, h.io);
+  expect(h.waits).toEqual([3_000, RETRY_AFTER_CAP_MS]);
+});
+
+test("get gives up after the last wait, and never repeats another error", async () => {
+  const busy = busyHost([429]);
+  await expect(get("https://x.example", undefined, busy.io)).rejects.toThrow("HTTP 429");
+  expect(busy.calls()).toBe(RETRY_WAITS_MS.length + 1);
+  const denied = busyHost([401]);
+  await expect(get("https://x.example", undefined, denied.io)).rejects.toThrow("HTTP 401");
+  expect(denied.calls()).toBe(1);
 });

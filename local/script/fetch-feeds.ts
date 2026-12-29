@@ -320,12 +320,28 @@ export function openrouterRows(json: unknown): { rows: PriceList; listed: string
   return { rows: PriceList.parse(rows), listed: [...new Set(data.map((m) => m.id))].sort() };
 }
 
-async function get(url: string, key?: string): Promise<Response> {
+/** Waits before each new try, in ms, when a host says it is busy. Its own Retry-After wins, up to the cap. */
+export const RETRY_WAITS_MS = [2_000, 5_000, 10_000];
+export const RETRY_AFTER_CAP_MS = 20_000;
+const BUSY = new Set([429, 503]);
+const sleep = (ms: number): Promise<unknown> => new Promise((r) => setTimeout(r, ms));
+
+/** GET that tries again on "too many requests" (429) and "unavailable" (503). Any other error fails at once. */
+export async function get(
+  url: string,
+  key?: string,
+  io: { fetch: (url: string, init: RequestInit) => Promise<Response>; sleep: (ms: number) => Promise<unknown> } = { fetch, sleep },
+): Promise<Response> {
   const headers: Record<string, string> = { accept: "application/json, text/plain" };
   if (key) headers.authorization = `Bearer ${key}`;
-  const r = await fetch(url, { signal: AbortSignal.timeout(30_000), headers });
-  if (!r.ok) throw new Error(`GET ${url}: HTTP ${r.status}`);
-  return r;
+  for (let tries = 0; ; tries++) {
+    const r = await io.fetch(url, { signal: AbortSignal.timeout(30_000), headers });
+    if (r.ok) return r;
+    const wait = RETRY_WAITS_MS[tries];
+    if (!BUSY.has(r.status) || wait === undefined) throw new Error(`GET ${url}: HTTP ${r.status}`);
+    const asked = Number(r.headers.get("retry-after")) * 1000;
+    await io.sleep(asked > 0 ? Math.min(asked, RETRY_AFTER_CAP_MS) : wait);
+  }
 }
 const getJson = async (url: string, key?: string): Promise<unknown> => (await get(url, key)).json();
 
@@ -585,11 +601,15 @@ async function kenari(feed: Feed, last: Snapshot | null, now: Date): Promise<Got
   };
 }
 
+const DASHSCOPE_PAGE_WAIT_MS = 1_000;
+
 /** Every page of the list. A short read fails the fetch, since a missing page would delete models. */
 async function dashscope(feed: Feed, key: string, last: Snapshot | null, now: Date): Promise<Got> {
   const f = feed.fetch!;
   const models: DashscopeModel[] = [];
   for (let page = 1; ; page++) {
+    // Alibaba refuses pages asked for right after each other (HTTP 429).
+    if (page > 1) await sleep(DASHSCOPE_PAGE_WAIT_MS);
     const got = DashscopePage.parse(await getJson(`${feed.fetch!.url}?page_no=${page}&page_size=100`, key)).output;
     models.push(...got.models);
     if (got.models.length === 0 || models.length >= got.total) {

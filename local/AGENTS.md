@@ -118,6 +118,9 @@ Kenari publishes its prices at `https://kenari.id/v1/models`, so nobody exports 
 
 ## Alibaba (DashScope, international)
 
+Alibaba refuses pages asked for right after each other (HTTP 429), so the fetch waits a second between pages. Every feed's
+fetch also tries again up to three times on a 429 or a 503 (`get` in `fetch-feeds.ts`).
+
 `local/feeds/alibaba.toml` pulls `https://dashscope-intl.aliyuncs.com/api/v1/models` (every page)
 with an API key, so it works like Kenari with three differences:
 
