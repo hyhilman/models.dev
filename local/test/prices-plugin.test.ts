@@ -15,6 +15,7 @@ const base: PriceRun = {
   push: false,
   dryRun: false,
   fetchMinutes: 10,
+  site: true,
   keys: {},
 };
 
@@ -176,6 +177,13 @@ test("a direct run names the same script and settings, with no docker and no mou
   expect(r.env.PRICE_SSH_DIR).toBe("/p/ssh/deploy");
 });
 
+test("site false tells the job to build no site, in docker and direct", () => {
+  expect(envOf(dockerArgs(base))).not.toContain("PRICE_NO_SITE=1");
+  expect(directRun(base).env.PRICE_NO_SITE).toBeUndefined();
+  expect(envOf(dockerArgs({ ...base, site: false }))).toContain("PRICE_NO_SITE=1");
+  expect(directRun({ ...base, site: false }).env.PRICE_NO_SITE).toBe("1");
+});
+
 test("a direct dry run never pushes, and the app token wins over the key and the login", () => {
   const dry = directRun({ ...base, push: true, dryRun: true }).env;
   expect(dry.PRICE_DRY_RUN).toBe("1");
@@ -189,7 +197,7 @@ test("a direct dry run never pushes, and the app token wins over the key and the
 
 test("PRICES_DIRECT=1 starts bash with the keys and the app token in its env, and never docker", async () => {
   const calls: { cmd: string; args: string[]; env: Record<string, string> }[] = [];
-  const set: Record<string, string> = { PRICES_DIRECT: "1", PRICES_DRY_RUN: "0", PRICES_PUSH: "1", PRICES_FETCH_MINUTES: "10", PRICES_SUMOPOD_API_KEY: "sk-secret" };
+  const set: Record<string, string> = { PRICES_DIRECT: "1", PRICES_DRY_RUN: "0", PRICES_PUSH: "1", PRICES_FETCH_MINUTES: "10", PRICES_SITE: "0", PRICES_SUMOPOD_API_KEY: "sk-secret" };
   const ctx = {
     root: "/r",
     env: { str: (spec: { key: string; default?: string }) => set[spec.key] ?? spec.default ?? "" },
@@ -205,5 +213,5 @@ test("PRICES_DIRECT=1 starts bash with the keys and the app token in its env, an
   expect(calls.length).toBe(1);
   expect(calls[0]!.cmd).toBe("bash");
   expect(calls[0]!.args).toEqual(["local/script/job.sh", "static"]);
-  expect(calls[0]!.env).toMatchObject({ SUMOPOD_API_KEY: "sk-secret", [APP_TOKEN_IN_CONTAINER]: "ghs_app", PRICE_PUSH: "1" });
+  expect(calls[0]!.env).toMatchObject({ SUMOPOD_API_KEY: "sk-secret", [APP_TOKEN_IN_CONTAINER]: "ghs_app", PRICE_PUSH: "1", PRICE_NO_SITE: "1" });
 });

@@ -267,6 +267,8 @@ The same site and API as models.dev, with our prices, on `http://<this machine>:
 - After each price job, `job.sh` rebuilds the site when HEAD moved since the last build
   (`local/.site/.built-from`). The build deletes `dist/` first, so the server reads `local/.site`,
   a copy swapped in only after a build succeeds. No restart is needed.
+- `[prices] site = 0` turns the build off, for a host that serves no site (k3s): a build writes about 2 GB. The check for
+  models with no canonical id runs in the build, so it stops too.
 
 ```bash
 DOCKER_HOST=unix:///run/user/$(id -u)/docker.sock docker compose -f local/docker/compose.yml up -d

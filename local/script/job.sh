@@ -5,7 +5,8 @@
 # A lock in .git keeps the two jobs from writing the repo at once: the feed runs every minute
 # and the sync every hour, in separate containers on the same files.
 #
-# Env: PRICE_PUSH=1     push `router` to origin when it moved; after a sync, fast-forward origin's
+# Env: PRICE_NO_SITE=1  build no local site after a change
+#      PRICE_PUSH=1     push `router` to origin when it moved; after a sync, fast-forward origin's
 #                       `dev` to upstream's
 #      PRICE_SSH_DIR    an ssh deploy key folder, mounted read-only; pushes go over ssh with it
 #      PRICE_GH_TOKEN   a GitHub App installation token; set, pushes go over https with it, and the
@@ -37,7 +38,7 @@ esac
 
 # Rebuild the local site when the repo moved since the last build. A failed build keeps the old
 # site and fails the job, so the log reports it.
-if [ "${PRICE_DRY_RUN:-0}" != "1" ] && [ "$(cat local/.site/.built-from 2>/dev/null)" != "$(git rev-parse HEAD)" ]; then
+if [ "${PRICE_DRY_RUN:-0}" != "1" ] && [ "${PRICE_NO_SITE:-0}" != "1" ] && [ "$(cat local/.site/.built-from 2>/dev/null)" != "$(git rev-parse HEAD)" ]; then
   bash local/script/publish-site.sh
 fi
 

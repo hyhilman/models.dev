@@ -61,6 +61,12 @@ export const PRICES_FETCH_MINUTES_ENV: EnvSpec = {
   why: "minutes between pulls of a published price list (a feed with [fetch], such as kenari); 0 = every run",
 };
 
+export const PRICES_SITE_ENV: EnvSpec = {
+  key: "PRICES_SITE",
+  default: "1",
+  why: "0 = do not build local/.site after a change, for a host that serves no site; the check for models with no canonical id is part of that build, so it stops too",
+};
+
 export const PRICES_DASHSCOPE_API_KEY_ENV: EnvSpec = {
   key: "PRICES_DASHSCOPE_API_KEY",
   default: "",
@@ -136,6 +142,7 @@ export const PRICES_ENV: readonly EnvSpec[] = [
   PRICES_PUSH_ENV,
   PRICES_DRY_RUN_ENV,
   PRICES_FETCH_MINUTES_ENV,
+  PRICES_SITE_ENV,
   ...Object.values(KEY_ENVS),
 ];
 
@@ -163,6 +170,8 @@ export interface PriceRun {
   readonly push: boolean;
   readonly dryRun: boolean;
   readonly fetchMinutes: number;
+  /** False: build no site after a change. */
+  readonly site: boolean;
   /** API keys for the price lists, by the env var the feed names. */
   readonly keys: Readonly<Record<string, string>>;
 }
@@ -183,6 +192,7 @@ export function dockerArgs(p: PriceRun): string[] {
   }
   if (p.dryRun) args.push("-e", "PRICE_DRY_RUN=1");
   args.push("-e", `PRICE_FETCH_MINUTES=${p.fetchMinutes}`);
+  if (!p.site) args.push("-e", "PRICE_NO_SITE=1");
   // By name only: docker reads the value from its own env, so a key never shows in `ps`.
   for (const k of Object.keys(p.keys).sort()) args.push("-e", k);
   // A dry run never pushes, whatever PRICES_PUSH says.
@@ -208,6 +218,7 @@ export function directRun(p: PriceRun): { args: string[]; env: Record<string, st
     env[`GIT_${k}_EMAIL`] = p.gitEmail;
   }
   if (p.dryRun) env.PRICE_DRY_RUN = "1";
+  if (!p.site) env.PRICE_NO_SITE = "1";
   // A dry run never pushes, whatever PRICES_PUSH says.
   if (p.push && !p.dryRun) env.PRICE_PUSH = "1";
   if (p.appToken === null) {
@@ -244,6 +255,7 @@ export function priceRun(ctx: JobContext, task: Task, appToken: string | null = 
     push: ctx.env.str(PRICES_PUSH_ENV) === "1",
     dryRun: ctx.env.str(PRICES_DRY_RUN_ENV) === "1",
     fetchMinutes: fetchMinutes(ctx.env.str(PRICES_FETCH_MINUTES_ENV)),
+    site: ctx.env.str(PRICES_SITE_ENV) !== "0",
     keys: keys(Object.fromEntries(Object.entries(KEY_ENVS).map(([k, spec]) => [k, ctx.env.str(spec).trim()]))),
   };
 }
