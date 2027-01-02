@@ -11429,6 +11429,39 @@ test("Vercel clears removed web_search and drops experimental modes for removed 
   expect(allPruned.experimental).toBeUndefined();
 });
 
+test("Vercel standalone language models read open-weights tag and preserve existing open_weights", () => {
+  const [tagged, untagged] = vercel.parseModels({
+    data: [
+      {
+        id: "example/open-model",
+        name: "Open Model",
+        created: 1_755_815_280,
+        context_window: 131_072,
+        max_tokens: 16_384,
+        type: "language",
+        tags: ["open-weights"],
+        pricing: { input: "0.0000005", output: "0.0000025" },
+      },
+      {
+        id: "example/closed-model",
+        name: "Closed Model",
+        created: 1_755_815_280,
+        context_window: 131_072,
+        max_tokens: 16_384,
+        type: "language",
+        tags: [],
+        pricing: { input: "0.0000005", output: "0.0000025" },
+      },
+    ],
+  });
+  const createdOpen = buildVercelModel(tagged!, undefined);
+  expect(createdOpen.open_weights).toBe(true);
+  expect(createdOpen.description).toMatch(/open-weight/i);
+  expect(buildVercelModel(untagged!, undefined).open_weights).toBe(false);
+  expect(buildVercelModel(tagged!, { open_weights: false }).open_weights).toBe(false);
+  expect(buildVercelModel(untagged!, { open_weights: true }).open_weights).toBe(true);
+});
+
 test("Vercel realtime media models sync reasoning_options from the catalog", () => {
   const duplex = buildVercelMediaModel(
     vercelMedia({

@@ -1,6 +1,16 @@
+# Status: beta (https://docs.langchain.com/langsmith/trajectory-model-vercel, checked 2027-01-02).
+# Price (checked 2027-01-02): Vercel's catalog (https://ai-gateway.vercel.sh/v1/models) lists input = "0.0000000018"
+#   ($0.0018/1M input tokens, truncated to 10 decimal places; https://vercel.com/ai-gateway/models/langchain/raven-1.md
+#   shows $0.001875/1M) plus a $0.0005625/request fee (request = "0.0005625", not representable in CostV2).
+#   Both reflect LangChain's 25% discount from 2027-01-01T00:00Z until 2027-02-01T00:00Z on standard rates of
+#   $0.00075/request and $0.0025/1M input tokens for the first 200K tokens ($0.0005/1M beyond 200K;
+#   https://docs.langchain.com/langsmith/trajectory-model-vercel,
+#   https://www.langchain.com/blog/raven-1-evaluating-agent-trajectories).
+#   Kept at the sync-owned $0.0018/1M because the Vercel sync overwrites base token prices from /v1/models.
 schema = 2
 base_model = "langchain/raven-1"
 name = "Raven-1"
+status = "beta"
 
 [api.decisions]
 base_url = "https://ai-gateway.vercel.sh/v1"

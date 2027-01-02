@@ -786,7 +786,7 @@ export function buildVercelModel(
         ? catalogFlag(existing?.tool_call, tags.has("tool-use"))
         : tags.has("tool-use"),
       structured_output: existing?.structured_output,
-      open_weights: existing?.open_weights ?? false,
+      open_weights: existing?.open_weights ?? tags.has("open-weights"),
       limit: { context, input, output },
       modalities,
     }),
@@ -804,7 +804,7 @@ export function buildVercelModel(
       : tags.has("tool-use"),
     structured_output: existing?.structured_output,
     knowledge: existing?.knowledge,
-    open_weights: existing?.open_weights ?? false,
+    open_weights: existing?.open_weights ?? tags.has("open-weights"),
     status: model.deprecated_at !== undefined ? "deprecated" : existing?.status,
     interleaved: existing?.interleaved,
     experimental: pruneExperimentalModes(existing?.experimental, serviceTierFactors(model.pricing, model.has_fast_variant)),
