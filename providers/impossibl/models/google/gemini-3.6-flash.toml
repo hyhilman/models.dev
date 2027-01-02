@@ -5,7 +5,8 @@
 # accept none|minimal|low|medium|high|xhigh|max and move to the nearest level the model has.
 # Effort: {"generationConfig":{"thinkingConfig":{"thinkingLevel":"low"}}}
 # Prompt caching (https://impossibl.com/docs/prompt-caching): OpenAI, xAI, DeepSeek and Google routes cache implicitly.
-# Promotional rate $0.75 / $3.75 through 2026-12-31 UTC (https://impossibl.com/docs/models), then $1.50 / $7.50.
+# Promotional rate ($0.75 / $3.75, $0.075 cache read) ended 2026-12-31 23:59 UTC (https://impossibl.com/docs/models);
+# standard rate $1.50 / $7.50 ($0.15 cache read) confirmed live in GET /v1/models and docs on 2027-01-02.
 schema = 2
 base_model = "google/gemini-3.6-flash"
 
@@ -15,17 +16,8 @@ cache = { implicit = true }
 structured_output = true
 
 [cost.text.input]
-price = 0.75
-cache = { read = 0.075 }
-
-[[cost.text.input.overrides]]
-when = { date = { gte = "2027-01-01" } }
 price = 1.5
 cache = { read = 0.15 }
 
 [cost.text.output]
-price = 3.75
-
-[[cost.text.output.overrides]]
-when = { date = { gte = "2027-01-01" } }
 price = 7.5
