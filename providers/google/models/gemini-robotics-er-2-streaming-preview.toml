@@ -1,12 +1,11 @@
 # Sources:
 # - https://ai.google.dev/gemini-api/docs/models/gemini-robotics-er-2-streaming-preview (Versions: "Preview: gemini-robotics-er-2-streaming-preview", accessed 2026-12-09; status beta)
 # - https://ai.google.dev/gemini-api/docs/pricing
-# - Introductory pricing (promotion): base prices are the standard rates ($2.00 input, $10.00 output starting 2027-01-01); the half-price promotional rate through 2026-12-31 ($1.00 input, $5.00 output) is a dated 0.5x token multiplier: https://ai.google.dev/gemini-api/docs/pricing#gemini-robotics-er-2-streaming (accessed 2026-12-21).
-# - Audio input: one rate for "text / image / video / audio" ($2.00 standard; halved through 2026-12-31): https://ai.google.dev/gemini-api/docs/pricing#gemini-robotics-er-2-streaming
+# - Introductory pricing (promotion): the 50% promotional rate ($1.00 input, $5.00 output) ended 2026-12-31 (not extended, checked 2027-01-02), so the expired 0.5x multiplier was removed; standard base rates ($2.00 input, $10.00 output, effective 2027-01-01) are in place: https://aistudio.google.com/docs/pricing#gemini-robotics-er-2-streaming (via https://ai.google.dev/gemini-api/docs/pricing#gemini-robotics-er-2-streaming, checked 2027-01-02).
+# - Audio input: one rate for "text / image / video / audio" ($2.00 standard): https://ai.google.dev/gemini-api/docs/pricing#gemini-robotics-er-2-streaming
 # Mid-conversation updates: https://ai.google.dev/api/caching#Content (role is "user" or "model");
 # systemInstruction, thinking config and tools are request-level in generateContent and Interactions.
 # Grounding with Google Search: $14 per 1,000 search queries (each query the model runs is billed). Price: https://ai.google.dev/gemini-api/docs/pricing#gemini-robotics-er-2-streaming; support ("Search grounding: Supported"): https://ai.google.dev/gemini-api/docs/models/gemini-robotics-er-2-streaming-preview
-# Token-only multipliers (object factor, so cost.web_search is unscaled): Grounding keeps its price under Priority, Flex and the scheduled increases (https://ai.google.dev/gemini-api/docs/pricing).
 schema = 2
 v2_only = true
 base_model = "google/gemini-robotics-er-2-streaming-preview"
@@ -32,7 +31,3 @@ price = 2
 
 [cost.web_search]
 price = 14
-
-[[cost.multipliers]]
-when = { date = { lt = "2027-01-01" } }
-factor = { text = 0.5, audio = 0.5 }
