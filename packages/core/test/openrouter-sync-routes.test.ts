@@ -199,6 +199,14 @@ test("LangChain's raven-1 routes link to the lab file, free or paid", () => {
   expect(resolveCanonicalBaseModel("langchain/raven-1:free")).toBe("langchain/raven-1");
 });
 
+test("River AI and Upstage routes link to their lab files", () => {
+  expect(resolveCanonicalBaseModel("river/river-1-base")).toBe("river/river-1-base");
+  expect(resolveCanonicalBaseModel("river/unknown-model")).toBeUndefined();
+  expect(resolveCanonicalBaseModel("upstage/solar-mini4")).toBe("upstage/solar-mini4");
+  expect(resolveCanonicalBaseModel("upstage/solar-mini-4-5")).toBe("upstage/solar-mini-4-5");
+  expect(resolveCanonicalBaseModel("upstage/unknown-model")).toBeUndefined();
+});
+
 test("Resemble AI speech routes resolve to resemble-ai lab files", () => {
   expect(resolveMediaBaseModel("resembleai/chatterbox-multilingual")).toBe("resemble-ai/chatterbox-multilingual");
   expect(resolveMediaBaseModel("resembleai/chatterbox-turbo")).toBe("resemble-ai/chatterbox-turbo");

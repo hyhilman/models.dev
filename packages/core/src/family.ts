@@ -888,6 +888,7 @@ export const ModelFamilyValues = [
   "relace-search",
   "remm",
   "restyler",
+  "river-base",
   "riverflow-fast",
   "riverflow-pro",
   "rune",

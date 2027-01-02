@@ -1,22 +1,14 @@
+# Sources (accessed 2027-01-02): https://openrouter.ai/api/v1/models/river/river-1-base/endpoints
+#   (supports_implicit_caching = true; $0.50 input, $0.05 cache read, $2.50 output per 1M tokens).
+# Promo: River-1 Base is 50% off through 2027-01-08 (https://river.ai/pricing; console.river.ai/api/public/pricing
+#   returns $0.50/$0.05/$2.50, down from the initial $1.00/$0.10/$5.00 listing). No 0.5x multiplier is set because OpenRouter sync owns
+#   the base price and writes the live discounted rate directly.
 schema = 2
-name = "River-1 Base"
-description = "Open-weight instruction model for adaptable chat and self-hosted production workloads"
-open_weights = true
-release_date = "2027-01-01"
-
-[modalities]
-input = ["text"]
-output = ["text"]
+base_model = "river/river-1-base"
 
 [capabilities]
-tools = { supported = false }
-reasoning = { supported = false }
 structured_output = false
-temperature = true
-
-[limit]
-context = 1_048_576
-output = 131_072
+cache = { implicit = true }
 
 [api.chat-completions]
 

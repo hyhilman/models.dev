@@ -549,6 +549,7 @@ export type ModelFamily =
   | "restyler"
   | "ring"
   | "ring-free"
+  | "river-base"
   | "riverflow-fast"
   | "riverflow-pro"
   | "rnj"

@@ -5,10 +5,9 @@
 # left out: the plain line prices a request without them. No [cost] when a price has no CostV2 form
 # (per-request or font fees, unlisted or per-job pricing).
 # https://openrouter.ai/docs/guides/overview/multimodal/image-generation
-# These are BFL's launch prices, 50% off list until 2026-12-17, then 25% off until 2026-12-31
-# (https://docs.bfl.ml/release-notes, December 3, 2026). List prices per image, fast (low) / quality (high):
-# 1MP $0.015 / $0.030, 2MP $0.024 / $0.042, 4MP $0.040 / $0.060, 8MP $0.066 / $0.130, 12MP $0.089 / $0.203,
-# 16MP $0.110 / $0.280. The sync follows OpenRouter's endpoint prices as they change.
+# BFL's launch promo ended 2026-12-31 (https://docs.bfl.ml/release-notes, December 3, 2026); prices below are
+# standard list prices per image, fast (low) / quality (high), matching OpenRouter's endpoint pricing (checked
+# 2027-01-02). The sync follows OpenRouter's endpoint prices as they change.
 schema = 2
 v2_only = true
 base_model = "black-forest-labs/flux-3.1-image"

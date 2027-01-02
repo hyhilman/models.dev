@@ -1,5 +1,14 @@
+# Sources (accessed 2027-01-02): https://docs.langchain.com/langsmith/trajectory-model-openrouter.md
+#   and https://openrouter.ai/api/v1/models/langchain/raven-1/endpoints.
+# Beta & promo: LangChain lists raven-1 as beta, with 25% off both per-request fees and input token charges
+#   from 2027-01-01T00:00Z until 2027-02-01T00:00Z (list price $0.0025 per 1M input tokens plus $0.00075 per
+#   request). No 0.75x multiplier is set because OpenRouter sync owns cost.text.input.price ($0.001875).
+# Unexpressible pricing: OpenRouter also bills $0.0005625 per request (v2 has no per-call price) and a marginal
+#   override min_unit_index = 200000 at $0.000375 per 1M input tokens for tokens from position 200,000 onward
+#   (not a whole-request context band; https://openrouter.ai/docs/guides/overview/models#pricing-overrides).
 schema = 2
 base_model = "langchain/raven-1"
+status = "beta"
 
 [api.systemone]
 sdk = { aisdk = "@ai-sdk/typesafe-ai", opencodeai = "@opencode/ai/providers/openrouter/decisions" }

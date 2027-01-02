@@ -1,21 +1,13 @@
+# Sources (accessed 2027-01-02): https://vercel.com/changelog/river-1-base-now-available-on-ai-gateway
+#   and https://river.ai/pricing.
+# Promo: 50% off through 2027-01-08 (https://console.river.ai/api/public/pricing returns $0.50/$0.05/$2.50).
+#   No 0.5x multiplier is set because Vercel sync owns the base price and writes the live discounted rate directly.
 schema = 2
+base_model = "river/river-1-base"
 name = "River-1-Base"
-description = "General-purpose chat model for instruction following, writing, and analysis"
-open_weights = false
-release_date = "2026-12-31"
-
-[modalities]
-input = ["text"]
-output = ["text"]
 
 [capabilities]
-tools = { supported = false }
-reasoning = { supported = false }
 cache = { implicit = true }
-
-[limit]
-context = 1_048_576
-output = 131_072
 
 [api.chat-completions]
 

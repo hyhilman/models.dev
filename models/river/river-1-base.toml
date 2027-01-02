@@ -1,0 +1,56 @@
+# Sources (accessed 2027-01-02):
+# - Announcement (Dec 31, 2026): https://river.ai/river-1-base
+# - Model card & weights: https://huggingface.co/riverai-org/River-1-Base (Hub createdAt 2026-12-31;
+#   2.66T total / 52.8B active MoE, 15.42T training tokens; 254 BF16 safetensors shards, 2,661,500,656,025 params;
+#   config.json max_position_embeddings = 1048576; LICENSE "River Open Model License Agreement", effective 2026-12-31).
+# - Docs: https://docs.river.ai/guides/models/ and https://docs.river.ai/guides/inference-models/
+#   (text-only pretrained base model, no chat template, 1,048,576 context, 131,072 max output tokens).
+# - Sampling: https://docs.river.ai/guides/inference-controls/ documents temperature, top_p and top_k on Completions,
+#   matching OpenRouter's supported_parameters (https://openrouter.ai/api/v1/models/river/river-1-base/endpoints).
+# Base model: pretrained only, no chat template, tool calling or reasoning mode.
+# Family: river-base, kept separate from a future post-trained line (matching inkling-mini-base) so pickers showing
+#   the newest model per family do not mix base checkpoints with instruct models.
+# Knowledge: neither the model card nor the announcement states a training cutoff date.
+schema = 2
+name = "River-1 Base"
+description = "Pretrained 2.66T-parameter (52.8B active) MoE base model for raw text and code completion, without instruction tuning"
+family = "river-base"
+open_weights = true
+release_date = "2026-12-31"
+license = "River Open Model License"
+
+[modalities]
+input = ["text"]
+output = ["text"]
+
+[capabilities]
+tools = { supported = false }
+reasoning = { supported = false }
+temperature = true
+top_p = true
+top_k = true
+
+[limit]
+context = 1_048_576
+output = 131_072
+
+[[weights]]
+label = "Hugging Face"
+url = "https://huggingface.co/riverai-org/River-1-Base"
+format = "safetensors"
+quantization = "bf16"
+
+[[links]]
+label = "Announcement"
+url = "https://river.ai/river-1-base"
+type = "announcement"
+
+[[links]]
+label = "Documentation"
+url = "https://docs.river.ai/guides/models/"
+type = "docs"
+
+[[links]]
+label = "Model Card"
+url = "https://huggingface.co/riverai-org/River-1-Base"
+type = "model_card"
