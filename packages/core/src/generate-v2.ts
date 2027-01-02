@@ -520,6 +520,7 @@ function toModelApis(
         ...(table.path !== undefined ? { path: table.path } : {}),
         // `"none"`: no package supports this API, so the key is left out.
         sdk: Object.fromEntries(Object.entries(sdk).filter(([, value]) => value !== undefined && value !== "none")),
+        ...(table.modalities !== undefined ? { modalities: table.modalities } : {}),
         ...(table.compatibility !== undefined ? { compatibility: table.compatibility } : {}),
         // Tool details are resolved for every API by `withApiTools`.
         ...(Object.keys(capabilities).length > 0 ? { capabilities } : {}),

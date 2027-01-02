@@ -438,11 +438,16 @@ export const ApiBaseUrlV2 = z.union([
 // `{base_url}/systemone`, Inception's System One API is `{base_url}/decisions`.
 export const ApiPathV2 = z.string().regex(/^\//, "Must start with /");
 
+// Per-API modality override: replaces only the listed direction (`input` or `output`).
+export const ApiModalitiesV2 = ModalitiesV2.partial().strict();
+export type ApiModalitiesV2 = z.infer<typeof ApiModalitiesV2>;
+
 export const ApiEntryV2 = z
   .object({
     base_url: ApiBaseUrlV2,
     path: ApiPathV2.optional(),
     sdk: SdkV2.optional(),
+    modalities: ApiModalitiesV2.optional(),
     compatibility: CompatibilityV2.optional(),
     capabilities: ApiCapabilitiesV2.optional(),
   })
@@ -917,6 +922,7 @@ export const AuthoredApiEntryV2 = z
       })
       .strict()
       .optional(),
+    modalities: ApiModalitiesV2.optional(),
     compatibility: CompatibilityV2.pick({ reasoning_field: true, max_tokens_field: true })
       .strict()
       .extend({ media_input: CompatibilityV2.shape.media_input })

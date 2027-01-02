@@ -39,6 +39,8 @@ capabilities = { reasoning = { supported = true, effort = ["none", "low", "mediu
 
 [api.decisions]
 sdk = { opencodeai = "@opencode/ai/providers/azure/decisions" }
+# Same OpenAI Decisions API contract: input_text, input_image, and input_json only (no PDF input_file).
+modalities = { input = ["text", "image/jpeg", "image/png", "image/gif", "image/webp"], output = ["decision"] }
 
 [cost.text.input]
 price = 0.1

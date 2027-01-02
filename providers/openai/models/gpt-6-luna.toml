@@ -37,6 +37,8 @@ capabilities = { reasoning = { supported = true, effort = ["none", "low", "mediu
 
 [api.decisions]
 sdk = { opencodeai = "@opencode/ai/providers/openai/decisions" }
+# Live 2027-01-02: POST /v1/decisions accepts only input_text, input_image, and input_json (rejects PDF input_file with 400).
+modalities = { input = ["text", "image/jpeg", "image/png", "image/gif", "image/webp"], output = ["decision"] }
 
 [cost.text.input]
 price = 0.1
