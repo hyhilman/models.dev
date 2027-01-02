@@ -18,5 +18,14 @@ context = 256_000
 price = 0.5
 cache = { read = 0.1 }
 
+[[cost.text.input.overrides]]
+when = { context = { gt = 128_000 } }
+price = 1
+cache = { read = 0.2 }
+
 [cost.text.output]
 price = 3
+
+[[cost.text.output.overrides]]
+when = { context = { gt = 128_000 } }
+price = 6

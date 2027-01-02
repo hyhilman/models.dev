@@ -4,12 +4,12 @@ schema = 2
 base_model = "zhipuai/glm-5v-turbo"
 
 [modalities]
-input = ["text", "image/jpeg", "image/png", "video/mp4", "video/quicktime", "video/x-matroska"]
+input = ["image/jpeg", "image/png", "text", "video/mp4", "video/quicktime", "video/x-matroska"]
 output = ["text"]
 
 [capabilities]
 reasoning = { supported = true }
-structured_output = true
+structured_output = false
 
 [cost.text.input]
 price = 1.2

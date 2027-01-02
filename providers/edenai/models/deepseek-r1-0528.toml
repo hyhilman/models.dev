@@ -5,9 +5,6 @@ base_model = "deepseek/deepseek-r1-0528"
 reasoning = { supported = true }
 structured_output = true
 
-[limit]
-context = 164_000
-
 [cost.text.input]
 price = 0.5
 cache = { read = 0.35 }
