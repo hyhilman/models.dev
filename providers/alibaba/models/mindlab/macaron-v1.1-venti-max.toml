@@ -1,3 +1,6 @@
+# Price feed: Alibaba Model Studio GET /api/v1/models (international), checked 2027-01-02.
+# Price feed: only [cost] is ours, written by local/script/apply-static.ts; the rest is upstream's.
+# Price feed: USD list prices of the international (Singapore) region.
 # Sources (accessed 2026-12-25; pricing re-checked 2026-12-26):
 # Catalog API GET https://dashscope-intl.aliyuncs.com/api/v1/models (prices, limits, request modalities, features; published_time 2026-12-23)
 # https://docs.qwencloud.com/models/macaron-v1-1-venti-max-by-mindlab.md (capabilities, limits, Singapore International pricing)
@@ -45,7 +48,7 @@ sdk = { aisdk = "@ai-sdk/anthropic", opencodeai = "@opencode/ai/providers/alibab
 
 [cost.text.input]
 price = 4
-cache = { read = 0.2, explicit = { read = 0.2, write = 4 } }
+cache = { read = 0.2 }
 
 [cost.text.output]
 price = 20

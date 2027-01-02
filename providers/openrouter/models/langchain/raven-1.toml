@@ -1,3 +1,6 @@
+# Price feed: OpenRouter GET /api/v1/models (public price list), checked 2027-01-02.
+# Price feed: only [cost] is ours, written by local/script/apply-static.ts; the rest is upstream's.
+# Price feed: USD list prices. Times 1.055 for the host's fee.
 # Sources (accessed 2027-01-02): https://docs.langchain.com/langsmith/trajectory-model-openrouter.md
 #   and https://openrouter.ai/api/v1/models/langchain/raven-1/endpoints.
 # Beta & promo: LangChain lists raven-1 as beta, with 25% off both per-request fees and input token charges
@@ -14,7 +17,7 @@ status = "beta"
 sdk = { aisdk = "@ai-sdk/typesafe-ai", opencodeai = "@opencode/ai/providers/openrouter/decisions" }
 
 [cost.text.input]
-price = 0.001875
+price = 0.00197812
 
 [cost.text.output]
 price = 0

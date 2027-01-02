@@ -1,3 +1,6 @@
+# Price feed: OpenCode Zen model list (https://opencode.ai/zen/v1/models), checked 2027-01-02.
+# Price feed: only [cost] is ours, written by local/script/apply-static.ts; the rest is upstream's.
+# Price feed: prices from OpenCode's docs source, https://raw.githubusercontent.com/anomalyco/opencode/dev/services/site/src/docs/content/console/models.mdx.
 # Availability: https://opencode.ai/zen/v1/models (pinned to jev-1.16.0, not the jev-latest alias)
 # Pricing: https://docs.typesafe.ai/models.md (USD 0.021 per 1M input tokens, TypeSafe's 50% introductory rate through 2026-12-31; list price 0.042)
 # Pricing and endpoint (System One, POST /systemone): https://opencode.ai/v2/docs/console/models/ (accessed 2026-12-19).
@@ -13,12 +16,7 @@ base_url = "https://opencode.ai/inference/systemone/v1"
 sdk = { aisdk = "@ai-sdk/typesafe-ai", opencodeai = "@opencode/ai/providers/opencode/decisions" }
 
 [cost.text.input]
-price = 0.021
+price = 0.042
 
 [cost.text.output]
 price = 0
-
-# Intro pricing is $0.021 per 1M input tokens through 2026-12-31; the multiplier applies the $0.042 list price from 2027-01-01.
-[[cost.multipliers]]
-when = { date = { gte = "2027-01-01" } }
-factor = 2

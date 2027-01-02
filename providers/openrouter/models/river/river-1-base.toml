@@ -1,3 +1,6 @@
+# Price feed: OpenRouter GET /api/v1/models (public price list), checked 2027-01-02.
+# Price feed: only [cost] is ours, written by local/script/apply-static.ts; the rest is upstream's.
+# Price feed: USD list prices. Times 1.055 for the host's fee.
 # Sources (accessed 2027-01-02): https://openrouter.ai/api/v1/models/river/river-1-base/endpoints
 #   (supports_implicit_caching = true; $0.50 input, $0.05 cache read, $2.50 output per 1M tokens).
 # Promo: River-1 Base is 50% off through 2027-01-08 (https://river.ai/pricing; console.river.ai/api/public/pricing
@@ -19,8 +22,8 @@ sdk = { aisdk = "@ai-sdk/openai", opencodeai = "@opencode/ai/providers/openai-co
 sdk = { aisdk = "@ai-sdk/anthropic", opencodeai = "@opencode/ai/providers/anthropic-compatible" }
 
 [cost.text.input]
-price = 0.5
-cache = { read = 0.05 }
+price = 0.5275
+cache = { read = 0.05275 }
 
 [cost.text.output]
-price = 2.5
+price = 2.6375

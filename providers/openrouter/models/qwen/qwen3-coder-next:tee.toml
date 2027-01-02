@@ -1,3 +1,6 @@
+# Price feed: OpenRouter GET /api/v1/models (public price list), checked 2027-01-02.
+# Price feed: only [cost] is ours, written by local/script/apply-static.ts; the rest is upstream's.
+# Price feed: USD list prices. Times 1.055 for the host's fee.
 # Capabilities the catalog doesn't state (api.chat-completions.capabilities.system_updates) come from qwen/qwen3-coder-30b-a3b-instruct, this host's previous model in the family.
 schema = 2
 base_model = "alibaba/qwen3-coder-next"
@@ -18,8 +21,8 @@ sdk = { aisdk = "@ai-sdk/openai", opencodeai = "@opencode/ai/providers/openai-co
 sdk = { aisdk = "@ai-sdk/anthropic", opencodeai = "@opencode/ai/providers/anthropic-compatible" }
 
 [cost.text.input]
-price = 0.11
-cache = { read = 0.0495 }
+price = 0.11605
+cache = { read = 0.0522225 }
 
 [cost.text.output]
-price = 0.8
+price = 0.844

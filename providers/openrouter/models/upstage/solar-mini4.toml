@@ -1,3 +1,6 @@
+# Price feed: OpenRouter GET /api/v1/models (public price list), checked 2027-01-02.
+# Price feed: only [cost] is ours, written by local/script/apply-static.ts; the rest is upstream's.
+# Price feed: USD list prices. Times 1.055 for the host's fee.
 # Redirect (checked 2027-01-02): https://openrouter.ai/upstage/solar-mini4 returns HTTP 308 to
 #   /upstage/solar-mini-4-5, and https://openrouter.ai/api/v1/models/upstage/solar-mini4/endpoints returns
 #   upstage/solar-mini-4-5. GET /api/v1/models still lists upstage/solar-mini4 with expiration_date = null
@@ -20,8 +23,8 @@ sdk = { aisdk = "@ai-sdk/openai", opencodeai = "@opencode/ai/providers/openai-co
 sdk = { aisdk = "@ai-sdk/anthropic", opencodeai = "@opencode/ai/providers/anthropic-compatible" }
 
 [cost.text.input]
-price = 0.05
-cache = { read = 0.005 }
+price = 0.05275
+cache = { read = 0.005275 }
 
 [cost.text.output]
-price = 0.2
+price = 0.211
